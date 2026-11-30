@@ -23,7 +23,7 @@ var ZB = /*DATA*/{
     {"id":"tonga","name":"Tonga (Horse Cart)","cat":"Truck art","price":4200,"size":"114 × 56 × 64 mm","art":"tonga","tint":"grn"},
     {"id":"faisal","name":"Faisal Masjid","cat":"Mosques","price":3000,"size":"Islamabad, Pakistan","art":"faisal","tint":"blue","badge":"Bestseller","photo":"img/faisal-masjid.jpg"},
     {"id":"sultan-ahmed","name":"Sultan Ahmed Mosque","cat":"Mosques","price":3000,"size":"The Blue Mosque, Istanbul","art":"mosque","tint":"blue","dome":"#8fb3ff","photo":"img/sultan-ahmed-main.jpg","photos":["img/sultan-ahmed-2.jpg","img/sultan-ahmed-1.jpg","img/sultan-ahmed-3.jpg"]},
-    {"id":"al-aqsa","name":"Masjid Al-Aqsa","cat":"Mosques","price":3000,"size":"Dome of the Rock, Jerusalem","art":"mosque","tint":"saf","dome":"#c9ced8","minarets":1,"photo":"img/al-aqsa-main.jpg","photos":["img/al-aqsa-main.jpg","img/al-aqsa-1.jpg"]},
+    {"id":"al-aqsa","name":"Masjid Al-Aqsa","cat":"Mosques","price":3000,"size":"Dome of the Rock, Jerusalem","art":"mosque","tint":"saf","dome":"#c9ced8","minarets":1,"photo":"img/al-aqsa-main.jpg","photos":["img/al-aqsa-2.jpg","img/al-aqsa-3.jpg","img/al-aqsa-1.jpg"]},
     {"id":"badshahi","name":"Badshahi Mosque","cat":"Mosques","price":3000,"size":"Lahore, Pakistan","art":"mosque","tint":"red","dome":"#ffffff"},
     {"id":"nabawi","name":"Masjid an-Nabawi","cat":"Mosques","price":3000,"size":"Madinah, with the green dome","art":"mosque","tint":"grn","dome":"#1e8a4c"},
     {"id":"sheikh-zayed","name":"Sheikh Zayed Grand Mosque","cat":"Mosques","price":3000,"size":"Abu Dhabi, UAE","art":"mosque","tint":"grn","dome":"#ffffff"},

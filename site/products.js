@@ -1,0 +1,209 @@
+/* =====================================================================
+   ZEDEM BAZAAR: PRODUCT CATALOGUE AND SHOP SETTINGS
+   This one file feeds the shop page AND the secure checkout, so the price a
+   customer sees is always the price they're charged.
+
+   HOW TO EDIT (it's JSON, so keep the format exact):
+   - Prices are in CENTS of Canadian dollars: 4500 = $45.00 CAD
+   - Text goes in "double quotes"
+   - Every item is followed by a comma, EXCEPT the last one in a list
+   - To add a photo: put it in /img and add  "photo": "img/your-photo.jpg"
+   - parcels = packed box weight (kg) and size (cm) per category, for live shipping quotes
+   - shipping = backup rates (only used if live quotes fail) and the countries you ship to
+   ===================================================================== */
+var ZB = /*DATA*/{
+  "products": [
+    {"id":"truck","name":"Pakistani Truck","cat":"Truck art","price":4000,"size":"Truck-art style Pakistani truck","art":"truck","tint":"red","badge":"Bestseller","photo":"img/pakistani-truck.jpg"},
+    {"id":"rickshaw","name":"Rickshaw","cat":"Truck art","price":4000,"size":"Colourful three-wheeler","art":"rickshaw","tint":"saf"},
+    {"id":"jingle-bus","name":"Karachi Jingle Bus","cat":"Truck art","price":4800,"size":"123 × 46 × 73 mm","art":"bus","tint":"blue"},
+    {"id":"tonga","name":"Tonga (Horse Cart)","cat":"Truck art","price":4200,"size":"114 × 56 × 64 mm","art":"tonga","tint":"grn"},
+    {"id":"faisal","name":"Faisal Masjid","cat":"Mosques","price":3000,"size":"Islamabad, Pakistan","art":"faisal","tint":"blue","badge":"Bestseller","photo":"img/faisal-masjid.jpg"},
+    {"id":"sultan-ahmed","name":"Sultan Ahmed Mosque","cat":"Mosques","price":3000,"size":"The Blue Mosque, Istanbul","art":"mosque","tint":"blue","dome":"#8fb3ff"},
+    {"id":"al-aqsa","name":"Masjid Al-Aqsa","cat":"Mosques","price":3000,"size":"Jerusalem","art":"mosque","tint":"saf","dome":"#c9ced8","minarets":1},
+    {"id":"badshahi","name":"Badshahi Mosque","cat":"Mosques","price":3000,"size":"Lahore, Pakistan","art":"mosque","tint":"red","dome":"#ffffff"},
+    {"id":"nabawi","name":"Masjid an-Nabawi","cat":"Mosques","price":3000,"size":"Madinah, with the green dome","art":"mosque","tint":"grn","dome":"#1e8a4c"},
+    {"id":"sheikh-zayed","name":"Sheikh Zayed Grand Mosque","cat":"Mosques","price":3000,"size":"Abu Dhabi, UAE","art":"mosque","tint":"grn","dome":"#ffffff"},
+    {"id":"hagia-sophia","name":"Hagia Sophia","cat":"Mosques","price":3000,"size":"Istanbul, pairs with the Sultan Ahmed Mosque","art":"mosque","tint":"saf","dome":"#ffd27a"},
+    {"id":"wazir-khan","name":"Wazir Khan Mosque","cat":"Mosques","price":3000,"size":"Lahore, Pakistan","art":"mosque","tint":"red","dome":"#ffffff"},
+    {"id":"hassan-ii","name":"Hassan II Mosque","cat":"Mosques","price":3000,"size":"Casablanca, Morocco","art":"mosque","tint":"blue","dome":"#1e8a4c","minarets":1},
+    {"id":"minar","name":"Minar-e-Pakistan","cat":"Landmarks","price":3500,"size":"Lahore, Pakistan","art":"minar","tint":"grn"},
+    {"id":"clock-tower","name":"Makkah Clock Tower","cat":"Landmarks","price":4500,"size":"181 mm tall","art":"clock","tint":"saf"},
+    {"id":"taj-mahal","name":"Taj Mahal","cat":"Landmarks","price":5000,"size":"Agra, India","art":"taj","tint":"red"},
+    {"id":"cn-tower","name":"CN Tower","cat":"Landmarks","price":3500,"size":"Toronto, Canada","art":"cntower","tint":"red"},
+    {"id":"eiffel","name":"Eiffel Tower","cat":"Landmarks","price":4000,"size":"Paris, France","art":"eiffel","tint":"blue"},
+    {"id":"big-ben","name":"Big Ben","cat":"Landmarks","price":4000,"size":"London, UK","art":"bigben","tint":"saf"},
+    {"id":"liberty","name":"Statue of Liberty","cat":"Landmarks","price":4000,"size":"New York, USA","art":"liberty","tint":"grn"},
+    {"id":"burj-khalifa","name":"Burj Khalifa","cat":"Landmarks","price":4500,"size":"Dubai, UAE","art":"burj","tint":"blue"},
+    {"id":"colosseum","name":"Colosseum","cat":"Landmarks","price":5000,"size":"Rome, Italy","art":"colosseum","tint":"saf"},
+    {"id":"pyramids","name":"Pyramids of Giza","cat":"Landmarks","price":3500,"size":"Egypt","art":"pyramid","tint":"saf"},
+    {"id":"pisa","name":"Leaning Tower of Pisa","cat":"Landmarks","price":3500,"size":"Pisa, Italy","art":"pisa","tint":"red"},
+    {"id":"k2","name":"K2","cat":"Mountains","price":4000,"size":"Karakoram, Pakistan · 8,611 m","art":"mountain","tint":"blue","badge":"New","peaks":"k2"},
+    {"id":"nanga-parbat","name":"Nanga Parbat","cat":"Mountains","price":4000,"size":"Himalaya, Pakistan · 8,126 m","art":"mountain","tint":"grn","badge":"New","peaks":"wide"},
+    {"id":"rakaposhi","name":"Rakaposhi","cat":"Mountains","price":4000,"size":"Hunza Valley, Pakistan","art":"mountain","tint":"saf","badge":"New","peaks":"twin"},
+    {"id":"everest","name":"Mount Everest","cat":"Mountains","price":4000,"size":"Nepal · 8,849 m","art":"mountain","tint":"red","badge":"New","peaks":"k2"},
+    {"id":"fuji","name":"Mount Fuji","cat":"Mountains","price":4000,"size":"Japan","art":"mountain","tint":"blue","badge":"New","peaks":"fuji"},
+    {"id":"matterhorn","name":"Matterhorn","cat":"Mountains","price":4000,"size":"Switzerland","art":"mountain","tint":"grn","badge":"New","peaks":"horn"},
+    {"id":"map-toronto","name":"Toronto 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with Lake Ontario","art":"map","tint":"red","badge":"New","water":"bottom"},
+    {"id":"map-new-york","name":"New York 3D Map","cat":"City maps","price":5000,"size":"Framed relief map of Manhattan","art":"map","tint":"blue","badge":"New","water":"sides"},
+    {"id":"map-london","name":"London 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with the Thames","art":"map","tint":"grn","badge":"New","water":"river"},
+    {"id":"map-lahore","name":"Lahore 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with the Ravi","art":"map","tint":"saf","badge":"New","water":"riverv"},
+    {"id":"map-karachi","name":"Karachi 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with the Arabian Sea","art":"map","tint":"blue","badge":"New","water":"bottom"},
+    {"id":"map-islamabad","name":"Islamabad 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with the Margalla Hills","art":"map","tint":"grn","badge":"New","water":"none"},
+    {"id":"map-istanbul","name":"Istanbul 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with the Bosphorus","art":"map","tint":"red","badge":"New","water":"riverv"},
+    {"id":"map-dubai","name":"Dubai 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with the coastline","art":"map","tint":"saf","badge":"New","water":"left"},
+    {"id":"map-paris","name":"Paris 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with the Seine","art":"map","tint":"blue","badge":"New","water":"river"},
+    {"id":"lantern","name":"Heritage Lantern","cat":"Home","price":3200,"size":"Fits a 40 mm LED tea light","art":"lantern","tint":"saf"},
+    {"id":"tissue-box","name":"Truck-Art Tissue Box Cover","cat":"Home","price":3800,"size":"134 × 74 × 62 mm","art":"tissue","tint":"red"},
+    {"id":"peacock","name":"Peacock Wall Hanging","cat":"Home","price":2800,"size":"112 × 95 mm","art":"peacock","tint":"grn"},
+    {"id":"keychains","name":"Rosette Keychain","cat":"Gifts","price":900,"size":"Rosette or truck-front design","art":"keychain","tint":"blue"},
+    {"id":"name-plaque","name":"Custom Name Plaque","cat":"Gifts","price":2500,"size":"Your name in truck-art style","art":"plaque","tint":"blue","custom":true}
+  ],
+  "shop": {
+    "currency": "cad",
+    "testMode": false,
+    "parcels": {
+      "Truck art": {
+        "kg": 0.35,
+        "l": 22,
+        "w": 14,
+        "h": 15
+      },
+      "Mosques": {
+        "kg": 0.3,
+        "l": 20,
+        "w": 18,
+        "h": 14
+      },
+      "Landmarks": {
+        "kg": 0.3,
+        "l": 18,
+        "w": 18,
+        "h": 22
+      },
+      "Mountains": {
+        "kg": 0.3,
+        "l": 20,
+        "w": 20,
+        "h": 12
+      },
+      "City maps": {
+        "kg": 0.9,
+        "l": 36,
+        "w": 36,
+        "h": 6
+      },
+      "Home": {
+        "kg": 0.35,
+        "l": 20,
+        "w": 16,
+        "h": 14
+      },
+      "Gifts": {
+        "kg": 0.1,
+        "l": 12,
+        "w": 10,
+        "h": 4
+      },
+      "default": {
+        "kg": 0.4,
+        "l": 20,
+        "w": 15,
+        "h": 15
+      }
+    },
+    "shipping": [
+      {
+        "id": "ca",
+        "label": "Canada",
+        "price": 1200,
+        "countries": [
+          "CA"
+        ]
+      },
+      {
+        "id": "us",
+        "label": "United States",
+        "price": 1800,
+        "countries": [
+          "US"
+        ]
+      },
+      {
+        "id": "intl",
+        "label": "International",
+        "price": 3500,
+        "countries": [
+          "GB",
+          "IE",
+          "FR",
+          "DE",
+          "NL",
+          "BE",
+          "LU",
+          "IT",
+          "ES",
+          "PT",
+          "SE",
+          "NO",
+          "DK",
+          "FI",
+          "CH",
+          "AT",
+          "PL",
+          "AU",
+          "NZ",
+          "AE",
+          "SA",
+          "QA",
+          "KW",
+          "BH",
+          "OM",
+          "PK",
+          "IN",
+          "BD",
+          "TR",
+          "EG",
+          "MA",
+          "SG",
+          "MY",
+          "JP",
+          "KR",
+          "HK",
+          "ZA",
+          "MX",
+          "BR"
+        ]
+      }
+    ],
+    "sale": {
+      "on": true,
+      "percent": 15,
+      "label": "Launch Sale"
+    },
+    "featured": [
+      "truck",
+      "faisal",
+      "map-toronto"
+    ],
+    "instagram": [
+      {
+        "photo": "img/faisal-masjid-window.jpg",
+        "alt": "Faisal Masjid model on a window sill"
+      },
+      {
+        "photo": "img/pakistani-truck.jpg",
+        "alt": "Hand-painted Pakistani truck model"
+      },
+      {
+        "photo": "img/faisal-masjid.jpg",
+        "alt": "Faisal Masjid model with a cup of chai"
+      }
+    ],
+    "links": {
+      "instagram": "https://instagram.com/zedembazaar",
+      "whatsapp": "",
+      "email": ""
+    }
+  }
+}/*END*/;
+if (typeof window !== "undefined") { window.PRODUCTS = ZB.products; window.SHOP = ZB.shop; }

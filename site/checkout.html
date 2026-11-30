@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout · Zedem Bazaar</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start;padding-block:clamp(28px,4vw,56px)}
+.summary{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,26px);position:sticky;top:96px}
+.summary h1{font-size:clamp(28px,3.4vw,38px);margin-bottom:6px}
+.summary .line{grid-template-columns:56px minmax(0,1fr) auto}
+.summary .thumb{width:56px;height:56px}
+.summary .tot{margin-top:10px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);font-weight:500;text-decoration:none;margin-top:8px}
+.back:hover{color:var(--ink)}
+.addr{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,28px);box-shadow:var(--shadow)}
+.addr h2{font-size:clamp(24px,3vw,32px);margin-bottom:4px}
+.addr .lead{color:var(--soft);margin:0 0 18px;font-size:15px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld span{font-weight:600;font-size:14px}
+.fld input,.fld select{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.fld input:focus,.fld select:focus{border-color:var(--ink);outline:0}
+.coerr{background:#fde0d6;border:1px solid var(--red);color:#7a1b0c;border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.coerr:empty{display:none}
+.secure{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--soft);margin-top:12px}
+.spin{display:inline-block;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:900px){.co{grid-template-columns:minmax(0,1fr)}.summary{position:static}}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+</head>
+<body>
+<header class="nav">
+ <div class="wrap navin">
+  <a class="brand" href="index.html" aria-label="Zedem Bazaar home"><img class="mk" src="img/logo-mark.png" alt="" width="34" height="44"><img class="word" src="img/logo-word.png" alt="Zedem Bazaar" width="460" height="168"></a>
+ </div>
+ <div class="trim" aria-hidden="true"></div>
+</header>
+
+<main class="wrap co">
+ <aside class="summary">
+  <h1>Your order</h1>
+  <div id="lines"></div>
+  <div class="tot sm"><span>Subtotal</span><span id="subtotal"></span></div>
+  <div class="tot sm"><span>Shipping</span><span>Real carrier rates for your address</span></div>
+  <p class="fine">Prices in Canadian dollars (CAD). You'll choose your shipping option and see the final total on the secure payment page.</p>
+  <a class="back" href="index.html#shop">← Back to the shop</a>
+ </aside>
+
+ <form class="addr" id="addr" novalidate>
+  <h2>Where should we ship it?</h2>
+  <p class="lead">We'll get live Canada Post and UPS prices for this address.</p>
+  <div class="coerr" id="coerr" role="alert"></div>
+  <label class="fld"><span>Full name</span><input name="name" autocomplete="name" required></label>
+  <div class="row">
+   <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+   <label class="fld"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+  </div>
+  <label class="fld"><span>Country</span><select name="country" id="country" autocomplete="country"></select></label>
+  <label class="fld"><span>Street address</span><input name="line1" autocomplete="address-line1" required></label>
+  <label class="fld"><span>Apartment, suite (optional)</span><input name="line2" autocomplete="address-line2"></label>
+  <div class="row">
+   <label class="fld"><span>City</span><input name="city" autocomplete="address-level2" required></label>
+   <label class="fld"><span id="stateLabel">Province</span><span id="stateBox"></span></label>
+  </div>
+  <label class="fld"><span id="postLabel">Postal code</span><input name="postal_code" autocomplete="postal-code" required></label>
+  <button class="btn primary wide" id="go" type="submit">Continue to payment</button>
+  <p class="secure"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2h1v11H5V10zm2 0h8V8a4 4 0 0 0-8 0z" fill="currentColor"/></svg>You'll pay on Stripe's secure checkout page. We never see your card details.</p>
+ </form>
+</main>
+
+<script src="products.js"></script>
+<script>
+{
+const P = window.PRODUCTS, S = window.SHOP, $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const money = c => new Intl.NumberFormat("en-CA", { style: "currency", currency: S.currency.toUpperCase() }).format(c / 100);
+const byId = Object.fromEntries(P.map(p => [p.id, p]));
+const SALE = S.sale && S.sale.on && S.sale.percent > 0 ? S.sale : null;
+const now = p => SALE ? Math.round(p.price * (100 - SALE.percent) / 100) : p.price;
+const err = m => { $("#coerr").textContent = m; if (m) $("#coerr").scrollIntoView({ block: "center", behavior: "smooth" }); };
+
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("zb-cart") || "[]").filter(l => byId[l.id]); } catch (e) {}
+if (!cart.length) location.replace("index.html#shop");
+
+$("#lines").innerHTML = cart.map(l => { const p = byId[l.id];
+  const pic = p.photo ? `<img src="${esc(p.photo)}" alt="">` : `<span style="font:700 20px 'Zilla Slab',serif">${esc(p.name[0])}</span>`;
+  return `<div class="line"><div class="thumb t-${p.tint}">${pic}</div><div><b>${esc(p.name)}</b><span class="meta">${l.text ? `“${esc(l.text)}” · ${esc(l.color)}` : `Qty ${l.qty}`}</span></div><b>${money(now(p) * l.qty)}</b></div>`;
+}).join("");
+$("#subtotal").textContent = money(cart.reduce((s, l) => s + now(byId[l.id]) * l.qty, 0));
+
+/* countries we ship to, with names */
+const names = new Intl.DisplayNames(["en"], { type: "region" });
+const codes = [...new Set((S.shipping || []).flatMap(z => z.countries))];
+const list = codes.map(c => [c, names.of(c) || c]).sort((a, b) => a[0] === "CA" ? -1 : b[0] === "CA" ? 1 : a[0] === "US" ? -1 : b[0] === "US" ? 1 : a[1].localeCompare(b[1]));
+$("#country").innerHTML = list.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join("");
+
+const CA = { AB:"Alberta", BC:"British Columbia", MB:"Manitoba", NB:"New Brunswick", NL:"Newfoundland and Labrador", NS:"Nova Scotia", NT:"Northwest Territories", NU:"Nunavut", ON:"Ontario", PE:"Prince Edward Island", QC:"Quebec", SK:"Saskatchewan", YT:"Yukon" };
+const US = { AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming" };
+const setRegion = () => {
+  const c = $("#country").value, map = c === "CA" ? CA : c === "US" ? US : null;
+  $("#stateLabel").textContent = c === "CA" ? "Province" : c === "US" ? "State" : "State / region";
+  $("#postLabel").textContent = c === "US" ? "ZIP code" : "Postal code";
+  $("#stateBox").outerHTML = map
+    ? `<select name="state" id="stateBox" autocomplete="address-level1"><option value="">Select…</option>${Object.entries(map).map(([k, v]) => `<option value="${k}"${c === "CA" && k === "ON" ? " selected" : ""}>${v}</option>`).join("")}</select>`
+    : `<input name="state" id="stateBox" autocomplete="address-level1">`;
+};
+$("#country").addEventListener("change", setRegion);
+setRegion();
+
+/* remember the address on this device */
+const form = $("#addr");
+try { const saved = JSON.parse(localStorage.getItem("zb-addr") || "null");
+  if (saved) { if (saved.country) { form.country.value = saved.country; setRegion(); }
+    for (const [k, v] of Object.entries(saved)) if (form[k] && k !== "country") form[k].value = v; } } catch (e) {}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault(); err("");
+  const a = Object.fromEntries(new FormData(form).entries());
+  const need = { name: "your full name", email: "your email", phone: "your phone number", line1: "your street address", city: "your city", postal_code: "your postal code" };
+  for (const [k, label] of Object.entries(need)) if (!String(a[k] || "").trim()) { err(`Please enter ${label}.`); form[k].focus(); return; }
+  if ((a.country === "CA" || a.country === "US") && !a.state) { err(`Please choose your ${a.country === "CA" ? "province" : "state"}.`); return; }
+  try { localStorage.setItem("zb-addr", JSON.stringify(a)); } catch (er) {}
+  const btn = $("#go"); btn.disabled = true; btn.innerHTML = `<span class="spin"></span> Getting live shipping prices…`;
+  try {
+    const r = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ address: a, items: cart.map(l => ({ id: l.id, qty: l.qty, text: l.text, color: l.color })) }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.url) throw new Error(d.error || "Checkout isn't available right now. Please try again.");
+    location.href = d.url;
+  } catch (er) {
+    err((er && er.message) || "Checkout isn't available right now. Please try again.");
+    btn.disabled = false; btn.textContent = "Continue to payment";
+  }
+});
+}
+</script>
+</body>
+</html>

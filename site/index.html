@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zedem Bazaar</title>
+<meta name="description" content="Zedem Bazaar — heritage art: truck art, landmarks and cultural pieces, made to order.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="testbar" id="testbar" hidden>Test mode: sample prices, and no real payments are taken.</div>
+
+<header class="nav" id="nav">
+ <div class="wrap navin">
+  <a class="brand" href="#top" aria-label="Zedem Bazaar home"><img class="mk" src="img/logo-mark.png" alt="" width="34" height="44"><img class="word" src="img/logo-word.png" alt="Zedem Bazaar" width="460" height="168"></a>
+  <nav class="menu" id="menu" aria-label="Main">
+   <a href="#shop">Shop</a><a href="#custom">Custom plaques</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="navr">
+   <button class="iconbtn cartbtn" id="openCart" aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 12H6.2z M9 7V6a3 3 0 0 1 6 0v1"/></svg><span class="count" id="count">0</span></button>
+   <button class="iconbtn burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+ </div>
+ <div class="trim" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+ <section class="hero">
+  <div class="wrap hin">
+   <div class="htext reveal">
+    <p class="salepill" id="salePill"><b id="salePct">15% OFF</b><span id="saleLabel">Launch Sale</span></p>
+    <h1>Heritage art that <span class="hl">turns heads.</span></h1>
+    <p class="lede">Truck art, landmarks and cultural pieces, made in small batches and finished by hand.</p>
+    <a class="btn shopnow" href="#shop">Shop now <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="alt" href="#custom">or design your own name plaque →</a>
+   </div>
+   <div class="collage reveal" id="collage" aria-label="Featured pieces"></div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="tt" id="ticker"></div></div>
+ </section>
+
+ <section class="insta wrap" id="insta">
+  <div class="ihead reveal"><h2>Fresh from the workshop</h2><a class="btn ghost" href="https://instagram.com/zedembazaar">Follow @zedembazaar</a></div>
+  <div class="igrid" id="igrid"></div>
+ </section>
+
+ <section class="shop" id="shop">
+  <div class="wrap">
+   <div class="shead reveal">
+    <div><h2>The collection</h2><p class="sub" id="resultCount"></p></div>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span class="sr">Search products</span><input id="q" type="search" placeholder="Search mosques, K2, Toronto map…" autocomplete="off"></label>
+   </div>
+   <div class="filters reveal">
+    <div class="chips" id="chips" role="group" aria-label="Category"></div>
+    <label class="sort"><span class="sr">Sort</span><select id="sort"><option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name A–Z</option></select></label>
+   </div>
+   <div class="grid" id="grid"></div>
+   <div class="empty" id="empty" hidden><p>Nothing matches that search.</p><button class="btn ghost" id="clear">Clear search</button></div>
+  </div>
+ </section>
+
+ <section class="custom" id="custom">
+  <div class="wrap cgrid">
+   <div class="reveal">
+    <h2>Your name, in truck-art style.</h2>
+    <p class="sub">A bold, colourful plaque for your home, shop, car or a gift. Type the name, choose a colour, and we make it just for you.</p>
+    <form class="builder" id="plaqueForm">
+     <label for="pname">Name or word <small>(up to 18 characters)</small></label>
+     <input id="pname" maxlength="18" value="Ayesha" autocomplete="off" required>
+     <fieldset><legend>Background colour</legend><div class="swatches" id="swatches"></div></fieldset>
+     <button class="btn primary wide" type="submit">Add plaque to cart · <span id="plaquePrice"></span></button>
+    </form>
+   </div>
+   <div class="reveal"><div class="sign" id="sign"><span class="dot l"></span><span class="dot r"></span><div id="signText">Ayesha</div></div></div>
+  </div>
+ </section>
+
+ <section class="about wrap" id="about">
+  <div class="acard reveal">
+   <h2>Made with heritage in mind</h2>
+   <p>Zedem Bazaar is inspired by the hand-painted trucks of Pakistan, the great mosques and the landmarks that shaped our cultures. Every design is drawn in-house, made in small batches, then checked and finished by hand before it ships.</p>
+  </div>
+  <ol class="steps reveal">
+   <li><b>Designed</b><span>Each piece is modelled from scratch.</span></li>
+   <li><b>Crafted</b><span>Made with crisp, detailed domes and patterns.</span></li>
+   <li><b>Finished</b><span>Cleaned, checked and packed as a gift.</span></li>
+  </ol>
+ </section>
+</main>
+
+<footer id="contact">
+ <div class="trim flip" aria-hidden="true"></div>
+ <div class="wrap fgrid">
+  <div><img src="img/logo-full.png" alt="Zedem Bazaar" class="flogo" width="120" height="196"></div>
+  <div><h3>Shop</h3><a href="#shop">All products</a><a href="#custom">Custom plaques</a></div>
+  <div><h3>Contact</h3><div id="contactLinks"></div></div>
+  <div><h3>Follow</h3><a href="https://instagram.com/zedembazaar">Instagram @zedembazaar</a></div>
+ </div>
+ <p class="wrap copy">© <span id="yr"></span> Zedem Bazaar. All prices in Canadian dollars (CAD).</p>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+ <div class="dhead"><h2>Your cart</h2><button class="iconbtn" id="closeCart" aria-label="Close cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="dbody" id="lines"></div>
+ <div class="dfoot">
+  <div class="tot"><span>Subtotal</span><b id="subtotal">$0.00</b></div>
+  <p class="fine">Shipping is calculated at checkout from your address. Prices in Canadian dollars (CAD).</p>
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn primary wide" id="checkout">Checkout securely</button>
+ </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

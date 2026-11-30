@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank you · Zedem Bazaar</title>
+<link rel="icon" href="img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.thanks{min-height:80vh;display:grid;place-items:center;text-align:center;padding:40px 18px}
+.thanks img{width:120px;margin:0 auto 24px}
+.thanks h1{font-size:clamp(36px,6vw,56px)}
+.thanks p{color:var(--soft);font-size:18px;max-width:44ch;margin:14px auto 28px}
+</style>
+</head>
+<body>
+<div class="trim" aria-hidden="true"></div>
+<main class="thanks">
+ <div>
+  <img src="img/logo-full.png" alt="Zedem Bazaar">
+  <h1>Thank you for your order!</h1>
+  <p>Your payment went through and a receipt is on its way to your email. We'll start making your piece and let you know when it ships.</p>
+  <a class="btn primary" href="index.html?paid=1">Back to the shop</a>
+ </div>
+</main>
+<div class="trim flip" aria-hidden="true"></div>
+<script>try{localStorage.removeItem("zb-cart")}catch(e){}</script>
+</body>
+</html>

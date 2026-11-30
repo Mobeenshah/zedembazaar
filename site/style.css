@@ -1,0 +1,240 @@
+/* VOICE: a modern boutique with heritage roots: calm cream space, confident bursts of truck-art colour
+   IDEA: the shop behaves like a painted truck panel: arches frame every product, chamak-patti trim edges each band
+   PICTURE: the real Zedem Bazaar logo set inside a large soft arch, then arch-framed product illustrations
+   COLOUR and TYPE: logo cream #fdf2da, ink #1c1d33, red #dc3a1f lead, royal blue, saffron, green accents; Zilla Slab (echoes the logo's slab lettering) + Inter
+   LAYOUT: sticky nav with cart, split hero, search + chips + sort over a card grid, plaque builder, about, footer; cart is a slide-in drawer */
+:root{
+ --cream:#fdf2da;--paper:#fffaf0;--ink:#1c1d33;--soft:#5d5a66;--line:#ead9b8;
+ --red:#dc3a1f;--blue:#1f4fa3;--saf:#ffb400;--grn:#1e8a4c;
+ --t-red:#fde0d6;--t-blue:#dfe7fb;--t-saf:#ffefc6;--t-grn:#d9f0e2;
+ --r:22px;--shadow:0 1px 2px rgba(28,29,51,.06),0 8px 24px -12px rgba(28,29,51,.18);
+ --ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.testbar{background:var(--ink);color:#fff;text-align:center;font-size:13.5px;padding:7px 16px}
+
+/* truck-art trim (chamak patti) */
+.trim{height:12px;background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12'%3E%3Cpath d='M0 0h12L6 9z' fill='%23dc3a1f'/%3E%3Cpath d='M12 0h12l-6 9z' fill='%23ffb400'/%3E%3Cpath d='M24 0h12l-6 9z' fill='%231e8a4c'/%3E%3Cpath d='M36 0h12l-6 9z' fill='%231f4fa3'/%3E%3C/svg%3E") 0 0/48px 12px repeat-x}
+.trim.flip{transform:scaleY(-1)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--cream) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.navin{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px "Zilla Slab",serif;color:var(--red)}
+.brand .mk{height:46px;width:auto}.brand .word{height:46px;width:auto}
+.brand b{color:var(--blue);font-weight:700}
+.menu{display:flex;gap:4px;margin-inline-start:auto}
+.menu a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center;transition:background .2s}
+.menu a:hover{background:var(--paper)}
+.navr{display:flex;gap:6px;align-items:center}
+.iconbtn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;color:var(--ink);position:relative;transition:transform .2s var(--ease),border-color .2s}
+.iconbtn:hover{border-color:var(--ink)}
+.iconbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.count{position:absolute;top:-4px;right:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font:700 12px/21px Inter,sans-serif;text-align:center}
+.count.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.35)}}
+.burger{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(28,29,51,.45)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+
+/* hero */
+.hero{position:relative;background:var(--blue);color:#fff;overflow:hidden;
+ background-image:radial-gradient(circle at 85% 20%,rgba(255,180,0,.22),transparent 45%),radial-gradient(circle at 10% 90%,rgba(220,58,31,.25),transparent 40%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='2'%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3Cpath d='M32 14v-8M32 58v-8M14 32H6M58 32h-8'/%3E%3C/g%3E%3C/svg%3E")}
+.hin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,88px) clamp(56px,7vw,100px)}
+.salepill{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;background:#fff;color:var(--ink);border-radius:999px;padding:6px 16px 6px 6px;font-weight:600;font-size:15px;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+.salepill b{background:var(--red);color:#fff;border-radius:999px;padding:5px 12px;font-size:14px;letter-spacing:.02em;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.hero h1{font-size:clamp(44px,6.4vw,82px);color:#fff}
+.hl{color:var(--saf);position:relative;white-space:nowrap}
+.hl::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.12em;border-radius:99px;background:var(--red);transform-origin:left;animation:draw 1s .4s var(--ease) both}
+@keyframes draw{from{transform:scaleX(0)}}
+.lede{font-size:19px;color:#dfe6ff;max-width:40ch;margin:20px 0 30px}
+.btn.shopnow{min-height:72px;padding:0 52px;font-size:22px;font-weight:700;background:var(--saf);border-color:var(--ink);color:var(--ink);border-width:2.5px;box-shadow:6px 6px 0 var(--ink)}
+.btn.shopnow svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+.btn.shopnow:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
+.btn.shopnow:hover svg{transform:translateX(4px)}
+.alt{display:block;margin-top:20px;color:#dfe6ff;font-weight:500;text-decoration:none;min-height:44px;line-height:44px}
+.alt:hover{color:#fff;text-decoration:underline}
+.collage{position:relative;height:clamp(380px,44vw,520px)}
+.pc{position:absolute;width:52%;background:#fff;color:var(--ink);border-radius:24px;padding:10px 10px 14px;border:2.5px solid var(--ink);box-shadow:10px 12px 0 rgba(28,29,51,.55);text-decoration:none;transition:transform .45s var(--ease),z-index 0s;animation:drop .8s var(--ease) both}
+.pc:nth-child(1){left:0;top:12%;transform:rotate(-7deg);animation-delay:.1s}
+.pc:nth-child(2){left:48%;top:0;transform:rotate(5deg);animation-delay:.25s;z-index:2}
+.pc:nth-child(3){left:24%;top:44%;transform:rotate(-2deg);animation-delay:.4s;z-index:3}
+.pc:hover{transform:rotate(0) scale(1.05);z-index:5}
+@keyframes drop{from{opacity:0;translate:0 30px}}
+.pc .pic{aspect-ratio:1/.78;border-radius:16px}
+.pc .nm{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 6px 0;font-weight:600;font-size:15px;line-height:1.25}
+.pc .nm span:last-child{white-space:nowrap}
+.burst{position:absolute;right:-2%;bottom:2%;z-index:6;width:clamp(104px,11vw,132px);aspect-ratio:1;display:grid;place-items:center;text-align:center;color:#fff;font:700 15px/1.05 "Zilla Slab",serif;animation:spin 18s linear infinite}
+.burst svg{position:absolute;inset:0;width:100%;height:100%}
+.burst span{position:relative;animation:spin 18s linear infinite reverse}
+.burst b{display:block;font-size:30px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ticker{background:var(--saf);color:var(--ink);border-block:2.5px solid var(--ink);overflow:hidden;white-space:nowrap}
+.tt{display:inline-flex;gap:28px;padding:12px 0;font:700 17px "Zilla Slab",serif;animation:tick 32s linear infinite}
+.tt i{font-style:normal;color:var(--red)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* instagram strip */
+.insta{padding-block:clamp(48px,7vw,88px)}
+.ihead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.ig{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;display:grid;place-items:center;text-decoration:none;border:1px solid var(--line)}
+.ig svg{width:78%;transition:transform .5s var(--ease)}.ig img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.ig::after{content:"View on Instagram";position:absolute;inset:0;display:grid;place-items:center;background:rgba(28,29,51,.6);color:#fff;font-weight:600;font-size:14px;opacity:0;transition:opacity .3s}
+.ig:hover::after{opacity:1}.ig:hover svg,.ig:hover img{transform:scale(1.08)}
+.was{color:var(--soft);text-decoration:line-through;font:500 14px Inter,sans-serif;margin-inline-start:6px}
+.price.sale{color:var(--red)}
+
+/* shop */
+.shop{background:var(--paper);border-block:1px solid var(--line);padding-block:clamp(48px,7vw,96px)}
+.shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 32px;margin-bottom:22px}
+h2{font-size:clamp(32px,4.4vw,50px)}
+.sub{color:var(--soft);margin:10px 0 0;max-width:50ch}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:0 18px;min-height:50px;width:min(100%,380px);transition:border-color .2s}
+.search:focus-within{border-color:var(--ink)}
+.search svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round}
+.search input{border:0;outline:0;background:transparent;font:16px Inter,sans-serif;width:100%;color:var(--ink);min-height:46px}
+.filters{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:all .2s}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips small{opacity:.6;margin-inline-start:4px}
+.sort select{font:500 15px Inter,sans-serif;min-height:44px;padding:0 38px 0 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231c1d33' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;appearance:none;color:var(--ink);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .35s var(--ease),box-shadow .35s;animation:cardIn .5s var(--ease) both}
+.card:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(28,29,51,.06),0 22px 40px -18px rgba(28,29,51,.35)}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}}
+.pic{position:relative;aspect-ratio:1/.92;display:grid;place-items:end center;overflow:hidden}
+.pic::before{content:"";position:absolute;left:16%;right:16%;top:12%;bottom:0;border-radius:999px 999px 0 0;background:rgba(255,255,255,.55);border:2px solid rgba(28,29,51,.12);border-bottom:0}
+.pic svg,.pic img{position:relative;width:74%;height:auto;margin-bottom:9%;transition:transform .5s var(--ease)}
+.pic img{width:100%;height:100%;object-fit:cover;margin:0}
+.card:hover .pic svg,.card:hover .pic img{transform:scale(1.06) translateY(-3px)}
+.t-red{background:var(--t-red)}.t-blue{background:var(--t-blue)}.t-saf{background:var(--t-saf)}.t-grn{background:var(--t-grn)}
+.badge{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:999px;z-index:1}
+.badge.hot{background:var(--red)}
+.info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:2px;flex:1}
+.cat{font-size:12.5px;font-weight:600;color:var(--blue);letter-spacing:.01em}
+.info h3{font:600 18px/1.3 Inter,sans-serif;letter-spacing:-.01em}
+.meta{color:var(--soft);font-size:14px}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px}
+.price{font:700 20px "Zilla Slab",serif;white-space:nowrap}
+.pp{display:flex;flex-direction:column;line-height:1.15}.pp .was{margin:0}
+.add{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font:600 14.5px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;transition:background .2s,transform .2s var(--ease)}
+.add:hover{background:var(--red);border-color:var(--red)}
+.add:active{transform:scale(.95)}
+.add.done{background:var(--grn);border-color:var(--grn)}
+.empty{text-align:center;padding:40px 0;color:var(--soft)}
+
+/* custom plaque */
+.custom{padding-block:clamp(48px,7vw,96px)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.builder{margin-top:24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,3vw,26px);box-shadow:var(--shadow)}
+.builder label,.builder legend{font-weight:600;font-size:14.5px;display:block;margin-bottom:8px;padding:0}
+.builder small{font-weight:400;color:var(--soft)}
+.builder input{width:100%;font:16px Inter,sans-serif;min-height:50px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);margin-bottom:18px}
+.builder input:focus{border-color:var(--ink);outline:0}
+fieldset{border:0;margin:0 0 20px;padding:0}
+.swatches{display:flex;gap:10px}
+.swatches button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;transition:transform .2s var(--ease)}
+.swatches button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink);transform:scale(1.08)}
+.sign{position:relative;border-radius:28px;padding:clamp(40px,7vw,64px) 24px;text-align:center;background:var(--blue);border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);transition:background .4s}
+.sign::before{content:"";position:absolute;inset:12px;border-radius:18px;border:3px solid var(--saf)}
+.sign::after{content:"";position:absolute;left:14px;right:14px;bottom:20px;height:12px;background:inherit;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12'%3E%3Cpath d='M0 0h12L6 9z' fill='%23dc3a1f'/%3E%3Cpath d='M12 0h12l-6 9z' fill='%23ffb400'/%3E%3Cpath d='M24 0h12l-6 9z' fill='%231e8a4c'/%3E%3Cpath d='M36 0h12l-6 9z' fill='%23ffffff'/%3E%3C/svg%3E") 0 0/48px 12px repeat-x;opacity:.9}
+.sign div{position:relative;font:700 clamp(34px,6vw,60px)/1.05 "Zilla Slab",serif;color:#fff;text-shadow:3px 3px 0 var(--ink);overflow-wrap:anywhere;padding-bottom:18px}
+.dot{position:absolute;top:26px;width:16px;height:16px;border-radius:50%;background:var(--saf);border:3px solid var(--ink)}
+.dot.l{left:26px}.dot.r{right:26px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;padding-bottom:clamp(48px,7vw,96px)}
+.acard{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(24px,4vw,44px)}
+.acard p{color:#d6d5e3;font-size:17px;max-width:56ch;margin:14px 0 0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px 16px 64px;position:relative;counter-increment:s;display:flex;flex-direction:column}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 16px "Zilla Slab",serif;color:#fff;background:var(--red)}
+.steps li:nth-child(2)::before{background:var(--blue)}.steps li:nth-child(3)::before{background:var(--grn)}
+.steps span{color:var(--soft);font-size:15px}
+
+/* footer */
+footer{background:var(--paper);border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:28px;padding-block:40px 20px}
+.flogo{width:96px;height:auto}
+footer h3{font-size:18px;margin-bottom:10px}
+footer a{display:flex;align-items:center;min-height:36px;text-decoration:none;color:var(--soft)}
+footer a:hover{color:var(--ink)}
+.copy{font-size:13.5px;color:var(--soft);padding-bottom:28px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(28,29,51,.45);z-index:40;opacity:0;transition:opacity .3s}
+.scrim.on{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--paper);z-index:50;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .4s var(--ease),visibility 0s .4s;box-shadow:-20px 0 40px -20px rgba(28,29,51,.4)}
+.drawer.on{transform:none;visibility:visible;transition:transform .4s var(--ease)}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dhead h2{font-size:28px}
+.dbody{flex:1;overflow-y:auto;padding:8px 20px}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);animation:cardIn .35s var(--ease) both}
+.thumb{width:72px;height:72px;border-radius:14px;display:grid;place-items:center;overflow:hidden}
+.thumb svg{width:80%}.thumb img{width:100%;height:100%;object-fit:cover}
+.line b{font-weight:600;font-size:15px;display:block;line-height:1.3}
+.line .meta{font-size:13.5px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;margin-top:8px;background:#fff}
+.qty button{width:36px;height:36px;border:0;background:none;font:600 18px Inter,sans-serif;cursor:pointer;color:var(--ink);border-radius:50%}
+.qty span{min-width:24px;text-align:center;font-weight:600;font-size:14.5px}
+.lr{display:flex;flex-direction:column;align-items:end;gap:6px}
+.rm{border:0;background:none;color:var(--soft);font:500 13px Inter,sans-serif;cursor:pointer;text-decoration:underline;min-height:36px}
+.dempty{text-align:center;padding:48px 10px;color:var(--soft)}
+.dempty svg{width:64px;margin:0 auto 12px;fill:none;stroke:var(--line);stroke-width:1.5}
+.dfoot{padding:18px 20px 22px;border-top:1px solid var(--line);background:#fff}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:17px}
+.tot b{font:700 24px "Zilla Slab",serif}
+.tot.sm{font-size:15px;color:var(--soft);margin-bottom:4px}
+.shipto{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-weight:600;font-size:15px}
+.shipto select{font:500 15px Inter,sans-serif;min-height:44px;padding:0 36px 0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231c1d33' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;color:var(--ink);cursor:pointer}
+.fine{font-size:13.5px;color:var(--soft);margin:4px 0 12px}
+.err{color:var(--red);font-size:14px;margin:0 0 10px}
+.err:empty{display:none}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);opacity:0;visibility:hidden;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:500;font-size:15px;z-index:60;transition:transform .4s var(--ease),opacity .3s;box-shadow:var(--shadow);white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+ .menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:10px max(5vw,18px) 16px;display:none}
+ .menu.open{display:flex}
+ .burger{display:grid}.navr{margin-inline-start:auto}
+ .hin,.cgrid,.about{grid-template-columns:minmax(0,1fr)}
+ .collage{max-width:520px;width:100%;margin:0 auto}
+
+ .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .igrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ig{border-radius:12px}.ig::after{font-size:11px}
+ .btn.shopnow{width:100%;padding:0 20px}.collage{height:400px}.pc{width:56%}.pc:nth-child(1){left:3%}.pc .nm{font-size:13.5px}.burst{right:-4px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .info{padding:12px}.info h3{font-size:15.5px}.meta{font-size:13px}
+ .buy{flex-direction:column;align-items:stretch;gap:8px}.add{justify-content:center}
+ .badge{font-size:11.5px;top:8px;left:8px}
+ .sign{box-shadow:6px 6px 0 var(--ink)}
+}
+@media(max-width:400px){.brand .word{height:36px}.brand .mk{height:38px}}
+@media(max-width:360px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}

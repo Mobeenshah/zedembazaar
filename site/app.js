@@ -257,7 +257,7 @@ if (RV.length) {
   $("#rgrid").innerHTML = RV.map(r => { const n = Math.max(1, Math.min(5, Math.round(r.stars || 5)));
     return `<figure class="rv reveal">${stars(n)}<blockquote>${esc(r.text)}</blockquote><figcaption><b>${esc(r.name)}</b>${r.place ? `<span>${esc(r.place)}</span>` : ""}${r.product ? `<span class="rp">${esc(r.product)}</span>` : ""}</figcaption></figure>`; }).join("");
   const avg = RV.reduce((s, r) => s + Math.max(1, Math.min(5, r.stars || 5)), 0) / RV.length;
-  $("#rsum").textContent = `${avg.toFixed(1)} out of 5 from ${RV.length} ${RV.length === 1 ? "review" : "reviews"}`;
+  if (RV.length >= 3) $("#rsum").textContent = `${avg.toFixed(1)} out of 5 from ${RV.length} ${RV.length === 1 ? "review" : "reviews"}`;
   $("#reviews").hidden = false;
 }
 

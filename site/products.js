@@ -335,7 +335,15 @@ var ZB = /*DATA*/{
         }
       }
     },
-    "reviews": []
+    "reviews": [
+      {
+        "name": "Mobeen",
+        "place": "Toronto, Canada",
+        "stars": 5,
+        "product": "Pakistani Truck & Masjid al-Aqsa",
+        "text": "Outstanding art. I ordered the Pakistani truck and Masjid al-Aqsa and was very, very impressed."
+      }
+    ]
   }
 }/*END*/;
 if (typeof window !== "undefined") { window.PRODUCTS = ZB.products; window.SHOP = ZB.shop; }

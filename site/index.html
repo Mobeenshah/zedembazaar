@@ -114,6 +114,25 @@
   <button class="btn primary wide" id="checkout">Checkout securely</button>
  </div>
 </aside>
+<dialog class="pv" id="pv" aria-labelledby="pvName">
+ <button class="iconbtn pvclose" id="pvClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <div class="pvin">
+  <div class="pvmedia">
+   <div class="pvtrack" id="pvTrack"></div>
+   <button class="iconbtn pvnav prev" id="pvPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <button class="iconbtn pvnav next" id="pvNext" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+   <div class="pvthumbs" id="pvThumbs"></div>
+  </div>
+  <div class="pvinfo">
+   <span class="cat" id="pvCat"></span>
+   <h2 id="pvName"></h2>
+   <p class="meta" id="pvSize"></p>
+   <div class="pp" id="pvPrice"></div>
+   <button class="btn primary wide" id="pvAdd" type="button">Add to cart</button>
+   <p class="fine">Made to order in Ontario. Shipping is calculated at checkout from your address.</p>
+  </div>
+ </div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="products.js"></script>

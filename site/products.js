@@ -13,7 +13,7 @@
    ===================================================================== */
 var ZB = /*DATA*/{
   "products": [
-    {"id":"truck","name":"Pakistani Truck","cat":"Truck art","price":4000,"size":"Truck-art style Pakistani truck","art":"truck","tint":"red","badge":"Bestseller","photo":"img/pakistani-truck.jpg"},
+    {"id":"truck","name":"Pakistani Truck","cat":"Truck art","price":4000,"size":"Hand-finished truck art with Urdu lettering and a Lahore plate","art":"truck","tint":"red","badge":"Bestseller","photo":"img/truck-main.jpg","photos":["img/truck-1.jpg","img/truck-2.jpg","img/truck-3.jpg","img/truck-4.jpg"]},
     {"id":"rickshaw","name":"Rickshaw","cat":"Truck art","price":4000,"size":"Colourful three-wheeler","art":"rickshaw","tint":"saf"},
     {"id":"jingle-bus","name":"Karachi Jingle Bus","cat":"Truck art","price":4800,"size":"123 × 46 × 73 mm","art":"bus","tint":"blue"},
     {"id":"tonga","name":"Tonga (Horse Cart)","cat":"Truck art","price":4200,"size":"114 × 56 × 64 mm","art":"tonga","tint":"grn"},
@@ -186,18 +186,12 @@ var ZB = /*DATA*/{
       "map-toronto"
     ],
     "instagram": [
-      {
-        "photo": "img/faisal-masjid-window.jpg",
-        "alt": "Faisal Masjid model on a window sill"
-      },
-      {
-        "photo": "img/pakistani-truck.jpg",
-        "alt": "Hand-painted Pakistani truck model"
-      },
-      {
-        "photo": "img/faisal-masjid.jpg",
-        "alt": "Faisal Masjid model with a cup of chai"
-      }
+      {"photo": "img/truck-2.jpg", "alt": "Pakistani truck model on a truck-art tablecloth with chai"},
+      {"photo": "img/faisal-masjid-window.jpg", "alt": "Faisal Masjid model on a window sill"},
+      {"photo": "img/truck-4.jpg", "alt": "Back of the Pakistani truck with Urdu lettering and a Lahore number plate"},
+      {"photo": "img/faisal-masjid.jpg", "alt": "Faisal Masjid model with a cup of chai"},
+      {"photo": "img/truck-3.jpg", "alt": "Pakistani truck model on a block-print table runner"},
+      {"photo": "img/truck-1.jpg", "alt": "Red, green and orange 3D printed Pakistani truck"}
     ],
     "links": {
       "instagram": "https://instagram.com/zedembazaar",

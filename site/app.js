@@ -55,6 +55,8 @@ const ART = {
 const picture = p => p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">`
   : `<svg viewBox="0 0 120 100" role="img" aria-label="Illustration of ${esc(p.name)}">${ART[p.art](p)}</svg>`;
 
+const photosOf = p => p.photos && p.photos.length ? p.photos : p.photo ? [p.photo] : [];
+
 /* ---------- catalogue: search, filter, sort ---------- */
 const KW = { mosque: "mosque masjid islamic", faisal: "mosque masjid islamic", taj: "mausoleum", minar: "tower", clock: "makkah mecca saudi tower", truck: "pakistan vehicle", rickshaw: "pakistan vehicle", bus: "pakistan vehicle", tonga: "pakistan horse", keychain: "gift", plaque: "custom name gift sign", mountain: "mountain peak hiking", map: "map city framed wall art", cntower: "tower canada", eiffel: "tower france", burj: "tower", pisa: "tower italy", bigben: "clock tower england" };
 const cats = ["All", ...new Set(P.map(p => p.cat))];
@@ -73,7 +75,7 @@ const render = () => {
   if (sort === "az") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
   grid.innerHTML = list.map((p, i) => `
    <article class="card" style="animation-delay:${Math.min(i, 8) * 40}ms">
-    <div class="pic t-${p.tint}">${p.badge ? `<span class="badge${p.badge === "Bestseller" ? " hot" : ""}">${esc(p.badge)}</span>` : ""}${picture(p)}</div>
+    <button type="button" class="pic t-${p.tint}" data-view="${esc(p.id)}" aria-label="View ${esc(p.name)}${photosOf(p).length > 1 ? `, ${photosOf(p).length} photos` : ""}">${p.badge ? `<span class="badge${p.badge === "Bestseller" ? " hot" : ""}">${esc(p.badge)}</span>` : ""}${picture(p)}${photosOf(p).length > 1 ? `<span class="nph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${photosOf(p).length}</span>` : ""}</button>
     <div class="info"><span class="cat">${esc(p.cat)}</span><h3>${esc(p.name)}</h3><span class="meta">${esc(p.size)}</span>
      <div class="buy"><span class="pp">${priceHTML(p)}</span>
       ${p.custom ? `<a class="add" href="#custom">Personalise</a>` : `<button class="add" data-add="${esc(p.id)}">Add to cart</button>`}</div></div>
@@ -113,6 +115,7 @@ const drawCart = () => {
   }).join("") : `<div class="dempty"><svg viewBox="0 0 24 24"><path d="M5 7h14l-1.2 12H6.2z M9 7V6a3 3 0 0 1 6 0v1"/></svg><p>Your cart is empty.</p><a class="btn ghost" href="#shop" data-close>Browse the collection</a></div>`;
 };
 grid.addEventListener("click", e => {
+  const v = e.target.closest("[data-view]"); if (v) { openPV(v.dataset.view); return; }
   const b = e.target.closest("[data-add]"); if (!b) return;
   add({ id: b.dataset.add }, byId[b.dataset.add].name);
   b.classList.add("done"); b.textContent = "Added ✓";
@@ -134,6 +137,45 @@ $("#openCart").addEventListener("click", openCart);
 $("#closeCart").addEventListener("click", closeCart);
 scrim.addEventListener("click", closeCart);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("on")) closeCart(); });
+
+/* ---------- product viewer (photo gallery) ---------- */
+const pv = $("#pv"), track = $("#pvTrack"), thumbs = $("#pvThumbs");
+let pvP = null, pvN = 0, pvI = 0;
+const pvShow = (i, smooth = true) => {
+  pvI = Math.max(0, Math.min(pvN - 1, i));
+  track.scrollTo({ left: pvI * track.clientWidth, behavior: smooth ? "smooth" : "auto" });
+  thumbs.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", k === pvI));
+  $("#pvPrev").disabled = pvI === 0; $("#pvNext").disabled = pvI === pvN - 1;
+};
+const openPV = id => {
+  const p = byId[id]; if (!p) return; pvP = p;
+  const ph = photosOf(p); pvN = Math.max(ph.length, 1);
+  track.innerHTML = ph.length
+    ? ph.map((src, i) => `<div class="pvs"><img src="${esc(src)}" alt="${esc(p.name)}, photo ${i + 1} of ${ph.length}"${i ? ' loading="lazy"' : ""}></div>`).join("")
+    : `<div class="pvs t-${p.tint}">${picture(p)}</div>`;
+  thumbs.innerHTML = ph.length > 1 ? ph.map((src, i) => `<button type="button" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${esc(src)}" alt=""></button>`).join("") : "";
+  pv.classList.toggle("multi", ph.length > 1);
+  $("#pvCat").textContent = p.cat; $("#pvName").textContent = p.name; $("#pvSize").textContent = p.size;
+  $("#pvPrice").innerHTML = priceHTML(p);
+  $("#pvAdd").textContent = p.custom ? "Personalise your plaque" : "Add to cart";
+  if (pv.showModal) pv.showModal(); else pv.setAttribute("open", "");
+  pvShow(0, false);
+};
+const closePV = () => pv.close ? pv.close() : pv.removeAttribute("open");
+let st; track.addEventListener("scroll", () => { clearTimeout(st); st = setTimeout(() => {
+  const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== pvI) pvShow(i, false); }, 80); });
+thumbs.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) pvShow(+b.dataset.i); });
+$("#pvPrev").addEventListener("click", () => pvShow(pvI - 1));
+$("#pvNext").addEventListener("click", () => pvShow(pvI + 1));
+$("#pvClose").addEventListener("click", closePV);
+pv.addEventListener("click", e => { if (e.target === pv) closePV(); });
+pv.addEventListener("keydown", e => { if (e.key === "ArrowLeft") pvShow(pvI - 1); if (e.key === "ArrowRight") pvShow(pvI + 1); });
+$("#pvAdd").addEventListener("click", () => {
+  if (!pvP) return;
+  if (pvP.custom) { closePV(); location.hash = "#custom"; return; }
+  add({ id: pvP.id }, pvP.name); closePV();
+});
+$("#collage").addEventListener("click", e => { const a = e.target.closest("[data-view]"); if (a) { e.preventDefault(); openPV(a.dataset.view); } });
 
 /* ---------- checkout: opens the Stripe payment form page ---------- */
 $("#checkout").addEventListener("click", () => { if (cart.length) location.href = "checkout.html"; });
@@ -159,7 +201,7 @@ $("#plaqueForm").addEventListener("submit", e => {
 if (SALE) { $("#salePct").textContent = `${SALE.percent}% OFF`; $("#saleLabel").textContent = SALE.label; } else $("#salePill").hidden = true;
 const burst = SALE ? `<div class="burst"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="${R}" stroke="${K}" stroke-width="3" d="${Array.from({length: 32}, (_, i) => { const r = i % 2 ? 40 : 48, a = i * Math.PI / 16; return (i ? "L" : "M") + (50 + r * Math.cos(a)).toFixed(1) + " " + (50 + r * Math.sin(a)).toFixed(1); }).join("") + "Z"}"/></svg><span><b>${SALE.percent}%</b>OFF</span></div>` : "";
 $("#collage").innerHTML = (S.featured || []).filter(id => byId[id]).slice(0, 3).map(id => { const p = byId[id];
-  return `<a class="pc" href="#shop"><div class="pic t-${p.tint}">${picture(p)}</div><div class="nm"><span>${esc(p.name)}</span><span>${SALE ? `<span class="price sale" style="font-size:17px">${money(now(p))}</span>` : money(p.price)}</span></div></a>`; }).join("") + burst;
+  return `<a class="pc" href="#shop" data-view="${esc(p.id)}"><div class="pic t-${p.tint}">${picture(p)}</div><div class="nm"><span>${esc(p.name)}</span><span>${SALE ? `<span class="price sale" style="font-size:17px">${money(now(p))}</span>` : money(p.price)}</span></div></a>`; }).join("") + burst;
 const tk = [SALE ? `${SALE.label}: ${SALE.percent}% off everything` : "Handcrafted heritage art", "Truck art", "Mosques", "Landmarks", "Mountains", "3D city maps", "Custom name plaques"];
 const tline = tk.map(x => `<span>${esc(x)}</span><i>✦</i>`).join("");
 $("#ticker").innerHTML = tline + tline + tline + tline;

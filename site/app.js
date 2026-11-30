@@ -53,7 +53,7 @@ const ART = {
   plate: () => `${base}<rect x="10" y="26" width="100" height="54" rx="8" fill="${W}" ${o}/><rect x="16" y="32" width="88" height="42" rx="5" fill="none" stroke="${B}" stroke-width="2"/><text x="60" y="44" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="8" fill="${R}">ONTARIO</text><text x="60" y="64" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="17" fill="${B}" letter-spacing="1">ABC 123</text><circle cx="22" cy="31" r="2" fill="${K}"/><circle cx="98" cy="31" r="2" fill="${K}"/>`,
   plaque: () => `${base}<rect x="8" y="30" width="104" height="48" rx="10" fill="${B}" ${o}/><rect x="15" y="37" width="90" height="34" rx="6" fill="none" stroke="${Y}" stroke-width="3"/><text x="60" y="61" text-anchor="middle" font-family="Zilla Slab,Georgia,serif" font-weight="700" font-size="18" fill="${W}">NAME</text><circle cx="20" cy="22" r="4" fill="${Y}" ${o}/><circle cx="100" cy="22" r="4" fill="${Y}" ${o}/><path d="M20 26v4M100 26v4" ${o}/>`
 };
-const picture = p => p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">`
+const picture = p => p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy"${p.focus ? ` style="object-position:${esc(p.focus)}"` : ""}>`
   : `<svg viewBox="0 0 120 100" role="img" aria-label="Illustration of ${esc(p.name)}">${ART[p.art](p)}</svg>`;
 
 const photosOf = p => p.photos && p.photos.length ? p.photos : p.photo ? [p.photo] : [];

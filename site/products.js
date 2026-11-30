@@ -11,6 +11,7 @@
    - parcels = packed box weight (kg) and size (cm) per category, for live shipping quotes
    - shipping = backup rates (only used if live quotes fail) and the countries you ship to
    - plates = countries and provinces/states offered for the Custom Number Plate
+   - focus = which part of the thumbnail to keep when it is cropped wider, e.g. "30% 82%" (left-right, top-bottom)
    - instagram = photos for "Fresh from the workshop". One per piece: each "product" may appear only once.
    - reviews = REAL customer reviews only, e.g.
        {"name": "Ayesha K.", "place": "Mississauga, ON", "stars": 5, "product": "Faisal Masjid", "text": "..."}
@@ -18,7 +19,7 @@
    ===================================================================== */
 var ZB = /*DATA*/{
   "products": [
-    {"id":"truck","name":"Pakistani Truck","cat":"Truck art","price":4000,"size":"Hand-finished truck art with Urdu lettering and a Lahore plate","art":"truck","tint":"red","badge":"Bestseller","photo":"img/truck-main.jpg","photos":["img/truck-1.jpg","img/truck-2.jpg","img/truck-3.jpg","img/truck-4.jpg"]},
+    {"id":"truck","name":"Pakistani Truck","cat":"Truck art","price":4000,"size":"Truck-art panels with floral detailing and the Zedem Bazaar crest","art":"truck","tint":"red","badge":"Bestseller","photo":"img/truck-main.jpg","focus":"30% 82%","photos":["img/truck-street.jpg","img/truck-studio.jpg","img/truck-roof.jpg"]},
     {"id":"rickshaw","name":"Rickshaw","cat":"Truck art","price":4000,"size":"Colourful three-wheeler","art":"rickshaw","tint":"saf"},
     {"id":"jingle-bus","name":"Karachi Jingle Bus","cat":"Truck art","price":4800,"size":"123 × 46 × 73 mm","art":"bus","tint":"blue"},
     {"id":"tonga","name":"Tonga (Horse Cart)","cat":"Truck art","price":4200,"size":"114 × 56 × 64 mm","art":"tonga","tint":"grn"},
@@ -192,7 +193,7 @@ var ZB = /*DATA*/{
       "map-toronto"
     ],
     "instagram": [
-      {"photo": "img/truck-2.jpg", "product": "truck", "alt": "Pakistani truck model on a truck-art tablecloth with chai"},
+      {"photo": "img/truck-roof.jpg", "product": "truck", "alt": "Pakistani truck model on a rooftop wall with mountains behind"},
       {"photo": "img/sultan-ahmed-2.jpg", "product": "sultan-ahmed", "alt": "Sultan Ahmed Mosque model on an Istanbul rooftop with Turkish tea"},
       {"photo": "img/faisal-masjid.jpg", "product": "faisal", "alt": "Faisal Masjid model with a cup of chai"},
       {"photo": "img/al-aqsa-2.jpg", "product": "al-aqsa", "alt": "Masjid Al-Aqsa model on a Jerusalem rooftop with tea and baklava"},

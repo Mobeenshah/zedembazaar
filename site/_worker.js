@@ -134,7 +134,19 @@ async function checkout(request, env) {
     if (!p || !(qty >= 1 && qty <= 20)) return json(400, { error: "Something in your cart is no longer available. Please refresh." });
     cart.push({ id: p.id, qty });
     let name = p.name, desc = p.size;
-    if (p.custom) {
+    if (p.plate) {
+      const text = String(it.text || "").toUpperCase().trim().replace(/\s+/g, " ");
+      if (!/^[A-Z0-9][A-Z0-9 -]{0,7}$/.test(text)) return json(400, { error: "Please check your plate text (up to 8 letters or numbers)." });
+      const country = (C.shop.plates || {})[it.country];
+      if (!country) return json(400, { error: "Please choose a country for your number plate." });
+      const region = country.regions && Object.keys(country.regions).length ? country.regions[it.region] : "";
+      if (region === undefined) return json(400, { error: "Please choose a province or state for your number plate." });
+      name = `${p.name}: "${text}"`;
+      desc = `${region ? region + ", " : ""}${country.label} style`;
+      f.append(`line_items[${n}][price_data][product_data][metadata][plate_text]`, text);
+      f.append(`line_items[${n}][price_data][product_data][metadata][plate_country]`, it.country);
+      if (region) f.append(`line_items[${n}][price_data][product_data][metadata][plate_region]`, region);
+    } else if (p.custom) {
       const text = String(it.text || "").trim().replace(/\s+/g, " ");
       if (!text || text.length > 18 || /[<>{}]/.test(text)) return json(400, { error: "Please check the name on your plaque (up to 18 characters)." });
       const color = PLAQUE_COLORS.includes(it.color) ? it.color : PLAQUE_COLORS[0];

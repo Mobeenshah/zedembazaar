@@ -18,7 +18,7 @@
  <div class="wrap navin">
   <a class="brand" href="#top" aria-label="Zedem Bazaar home"><img class="mk" src="img/logo-mark.png" alt="" width="34" height="44"><img class="word" src="img/logo-word.png" alt="Zedem Bazaar" width="460" height="168"></a>
   <nav class="menu" id="menu" aria-label="Main">
-   <a href="#shop">Shop</a><a href="#custom">Custom plaques</a><a href="#about">About</a><a href="#contact">Contact</a>
+   <a href="#shop">Shop</a><a href="#custom">Custom plaques &amp; plates</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
   <div class="navr">
    <button class="iconbtn cartbtn" id="openCart" aria-label="Open cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 12H6.2z M9 7V6a3 3 0 0 1 6 0v1"/></svg><span class="count" id="count">0</span></button>
@@ -66,16 +66,35 @@
  <section class="custom" id="custom">
   <div class="wrap cgrid">
    <div class="reveal">
-    <h2>Your name, in truck-art style.</h2>
-    <p class="sub">A bold, colourful plaque for your home, shop, car or a gift. Type the name, choose a colour, and we make it just for you.</p>
-    <form class="builder" id="plaqueForm">
-     <label for="pname">Name or word <small>(up to 18 characters)</small></label>
-     <input id="pname" maxlength="18" value="Ayesha" autocomplete="off" required>
-     <fieldset><legend>Background colour</legend><div class="swatches" id="swatches"></div></fieldset>
-     <button class="btn primary wide" type="submit">Add plaque to cart · <span id="plaquePrice"></span></button>
+    <h2 id="customTitle">Your name, in truck-art style.</h2>
+    <p class="sub" id="customSub">A bold, colourful plaque for your home, shop, car or a gift. Type the name, choose a colour, and we make it just for you.</p>
+    <form class="builder" id="plaqueForm" novalidate>
+     <div class="modes" role="group" aria-label="What would you like?">
+      <button type="button" data-mode="name" aria-pressed="true">Name plaque</button>
+      <button type="button" data-mode="plate" aria-pressed="false">Number plate</button>
+     </div>
+     <div id="nameFields">
+      <label for="pname">Name or word <small>(up to 18 characters)</small></label>
+      <input id="pname" maxlength="18" value="Ayesha" autocomplete="off">
+      <fieldset><legend>Background colour</legend><div class="swatches" id="swatches"></div></fieldset>
+     </div>
+     <div id="plateFields" hidden>
+      <div class="prow">
+       <div><label for="pcountry">Country</label><select id="pcountry"></select></div>
+       <div><label for="pregion" id="pregionLabel">Province</label><select id="pregion"></select></div>
+      </div>
+      <label for="ptext">Plate text <small>(up to 8 letters or numbers)</small></label>
+      <input id="ptext" maxlength="8" value="ZEDEM 1" autocomplete="off" autocapitalize="characters" spellcheck="false">
+     </div>
+     <p class="perr" id="perr" role="alert"></p>
+     <button class="btn primary wide" type="submit"><span id="pbtn">Add plaque to cart</span> · <span id="plaquePrice"></span></button>
     </form>
    </div>
-   <div class="reveal"><div class="sign" id="sign"><span class="dot l"></span><span class="dot r"></span><div id="signText">Ayesha</div></div></div>
+   <div class="reveal">
+    <div class="sign" id="sign"><span class="dot l"></span><span class="dot r"></span><div id="signText">Ayesha</div></div>
+    <div class="plate" id="plate" hidden><span class="pbolt l"></span><span class="pbolt r"></span><div class="pband" id="plateBand"></div><div class="ptop" id="plateTop"></div><div class="ptext" id="plateText">ZEDEM 1</div><div class="pbot" id="plateBot"></div></div>
+    <p class="pnote" id="plateNote" hidden>A decorative keepsake plate for your wall, desk or shelf. It is not a road-legal licence plate.</p>
+   </div>
   </div>
  </section>
 
@@ -90,13 +109,18 @@
    <li><b>Finished</b><span>Cleaned, checked and packed as a gift.</span></li>
   </ol>
  </section>
+
+ <section class="reviews wrap" id="reviews" hidden>
+  <div class="rhead reveal"><h2>What customers say</h2><p class="sub" id="rsum"></p></div>
+  <div class="rgrid" id="rgrid"></div>
+ </section>
 </main>
 
 <footer id="contact">
  <div class="trim flip" aria-hidden="true"></div>
  <div class="wrap fgrid">
   <div><img src="img/logo-full.png" alt="Zedem Bazaar" class="flogo" width="120" height="196"></div>
-  <div><h3>Shop</h3><a href="#shop">All products</a><a href="#custom">Custom plaques</a></div>
+  <div><h3>Shop</h3><a href="#shop">All products</a><a href="#custom">Custom plaques &amp; plates</a></div>
   <div><h3>Contact</h3><div id="contactLinks"></div></div>
   <div><h3>Follow</h3><a href="https://instagram.com/zedembazaar">Instagram @zedembazaar</a></div>
  </div>

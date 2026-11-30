@@ -50,6 +50,7 @@ const ART = {
   mosque: p => `${base}${p.minarets === 1 ? minaret(98,72) : minaret(14,62) + minaret(99,62)}<path d="M26 86V56h68v30z" fill="${W}" ${o}/><path d="M36 56q0-24 24-28q24 4 24 28z" fill="${p.dome}" ${o}/><path d="M60 28v-12" ${o}/><circle cx="60" cy="14" r="3" fill="${Y}" ${o}/><path d="M52 86V72q8-10 16 0v14z" fill="${B}" ${o}/><path d="M26 62h68" stroke="${R}" stroke-width="3"/>`,
   clock: () => `${base}<path d="M40 86V40h40v46z" fill="${W}" ${o}/><path d="M46 40V20h28v20z" fill="${W}" ${o}/><circle cx="60" cy="30" r="8" fill="${G}" ${o}/><path d="M60 30v-5M60 30h4" stroke="${W}" stroke-width="2"/><path d="M50 20q10-14 20 0" fill="${Y}" ${o}/><path d="M60 8v-4" ${o}/><path d="M18 86V62h22v24zM80 86V62h22v24z" fill="#efe6d6" ${o}/>`,
   taj: () => `${base}${minaret(10,50,6)}${minaret(104,50,6)}<path d="M26 86V54h68v32z" fill="${W}" ${o}/><path d="M42 54q-6-20 18-30q24 10 18 30z" fill="${W}" ${o}/><path d="M60 24v-12" ${o}/><circle cx="60" cy="10" r="3" fill="${Y}" ${o}/><path d="M52 86V66q8-10 16 0v20z" fill="${R}" ${o}/><path d="M30 58h60" stroke="${B}" stroke-width="3"/>`,
+  plate: () => `${base}<rect x="10" y="26" width="100" height="54" rx="8" fill="${W}" ${o}/><rect x="16" y="32" width="88" height="42" rx="5" fill="none" stroke="${B}" stroke-width="2"/><text x="60" y="44" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="8" fill="${R}">ONTARIO</text><text x="60" y="64" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="17" fill="${B}" letter-spacing="1">ABC 123</text><circle cx="22" cy="31" r="2" fill="${K}"/><circle cx="98" cy="31" r="2" fill="${K}"/>`,
   plaque: () => `${base}<rect x="8" y="30" width="104" height="48" rx="10" fill="${B}" ${o}/><rect x="15" y="37" width="90" height="34" rx="6" fill="none" stroke="${Y}" stroke-width="3"/><text x="60" y="61" text-anchor="middle" font-family="Zilla Slab,Georgia,serif" font-weight="700" font-size="18" fill="${W}">NAME</text><circle cx="20" cy="22" r="4" fill="${Y}" ${o}/><circle cx="100" cy="22" r="4" fill="${Y}" ${o}/><path d="M20 26v4M100 26v4" ${o}/>`
 };
 const picture = p => p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">`
@@ -58,7 +59,7 @@ const picture = p => p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" 
 const photosOf = p => p.photos && p.photos.length ? p.photos : p.photo ? [p.photo] : [];
 
 /* ---------- catalogue: search, filter, sort ---------- */
-const KW = { mosque: "mosque masjid islamic", faisal: "mosque masjid islamic", taj: "mausoleum", minar: "tower", clock: "makkah mecca saudi tower", truck: "pakistan vehicle", rickshaw: "pakistan vehicle", bus: "pakistan vehicle", tonga: "pakistan horse", keychain: "gift", plaque: "custom name gift sign", mountain: "mountain peak hiking", map: "map city framed wall art", cntower: "tower canada", eiffel: "tower france", burj: "tower", pisa: "tower italy", bigben: "clock tower england" };
+const KW = { mosque: "mosque masjid islamic", faisal: "mosque masjid islamic", taj: "mausoleum", minar: "tower", clock: "makkah mecca saudi tower", truck: "pakistan vehicle", rickshaw: "pakistan vehicle", bus: "pakistan vehicle", tonga: "pakistan horse", keychain: "gift", plaque: "custom name gift sign", plate: "number licence license car plate custom gift canada pakistan", mountain: "mountain peak hiking", map: "map city framed wall art", cntower: "tower canada", eiffel: "tower france", burj: "tower", pisa: "tower italy", bigben: "clock tower england" };
 const cats = ["All", ...new Set(P.map(p => p.cat))];
 let cat = "All", q = "", sort = "feat";
 const grid = $("#grid"), chips = $("#chips");
@@ -78,7 +79,7 @@ const render = () => {
     <button type="button" class="pic t-${p.tint}" data-view="${esc(p.id)}" aria-label="View ${esc(p.name)}${photosOf(p).length > 1 ? `, ${photosOf(p).length} photos` : ""}">${p.badge ? `<span class="badge${p.badge === "Bestseller" ? " hot" : ""}">${esc(p.badge)}</span>` : ""}${picture(p)}${photosOf(p).length > 1 ? `<span class="nph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${photosOf(p).length}</span>` : ""}</button>
     <div class="info"><span class="cat">${esc(p.cat)}</span><h3>${esc(p.name)}</h3><span class="meta">${esc(p.size)}</span>
      <div class="buy"><span class="pp">${priceHTML(p)}</span>
-      ${p.custom ? `<a class="add" href="#custom">Personalise</a>` : `<button class="add" data-add="${esc(p.id)}">Add to cart</button>`}</div></div>
+      ${p.custom ? `<a class="add" href="#custom" data-mode="${p.plate ? "plate" : "name"}">Personalise</a>` : `<button class="add" data-add="${esc(p.id)}">Add to cart</button>`}</div></div>
    </article>`).join("");
   $("#empty").hidden = list.length > 0;
   $("#resultCount").textContent = `${list.length} ${list.length === 1 ? "piece" : "pieces"}${cat !== "All" ? " in " + cat : ""}${q ? ` matching “${q}”` : ""}`;
@@ -92,7 +93,7 @@ $("#clear").addEventListener("click", () => { q = ""; cat = "All"; $("#q").value
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem("zb-cart") || "[]").filter(l => byId[l.id]); } catch (e) { cart = []; }
 const save = () => { try { localStorage.setItem("zb-cart", JSON.stringify(cart)); } catch (e) {} };
-const keyOf = l => [l.id, l.text || "", l.color || ""].join("|");
+const keyOf = l => [l.id, l.text || "", l.color || "", l.country || "", l.region || ""].join("|");
 const total = () => cart.reduce((s, l) => s + now(byId[l.id]) * l.qty, 0);
 const count = () => cart.reduce((s, l) => s + l.qty, 0);
 const add = (item, label) => {
@@ -107,7 +108,7 @@ const drawCart = () => {
   $("#checkout").disabled = !cart.length;
   $("#lines").innerHTML = cart.length ? cart.map((l, i) => {
     const p = byId[l.id];
-    const extra = l.text ? `“${esc(l.text)}” · ${esc(l.color)}` : esc(p.size);
+    const extra = extraOf(l) || esc(p.size);
     return `<div class="line"><div class="thumb t-${p.tint}">${picture(p)}</div>
      <div><b>${esc(p.name)}</b><span class="meta">${extra}</span><br>
       <span class="qty"><button data-q="${i}" data-d="-1" aria-label="Fewer">−</button><span>${l.qty}</span><button data-q="${i}" data-d="1" aria-label="More">+</button></span></div>
@@ -157,7 +158,7 @@ const openPV = id => {
   pv.classList.toggle("multi", ph.length > 1);
   $("#pvCat").textContent = p.cat; $("#pvName").textContent = p.name; $("#pvSize").textContent = p.size;
   $("#pvPrice").innerHTML = priceHTML(p);
-  $("#pvAdd").textContent = p.custom ? "Personalise your plaque" : "Add to cart";
+  $("#pvAdd").textContent = p.plate ? "Design your plate" : p.custom ? "Personalise your plaque" : "Add to cart";
   if (pv.showModal) pv.showModal(); else pv.setAttribute("open", "");
   pvShow(0, false);
 };
@@ -172,7 +173,7 @@ pv.addEventListener("click", e => { if (e.target === pv) closePV(); });
 pv.addEventListener("keydown", e => { if (e.key === "ArrowLeft") pvShow(pvI - 1); if (e.key === "ArrowRight") pvShow(pvI + 1); });
 $("#pvAdd").addEventListener("click", () => {
   if (!pvP) return;
-  if (pvP.custom) { closePV(); location.hash = "#custom"; return; }
+  if (pvP.custom) { closePV(); setMode(pvP.plate ? "plate" : "name"); location.hash = "#custom"; return; }
   add({ id: pvP.id }, pvP.name); closePV();
 });
 $("#collage").addEventListener("click", e => { const a = e.target.closest("[data-view]"); if (a) { e.preventDefault(); openPV(a.dataset.view); } });
@@ -180,29 +181,92 @@ $("#collage").addEventListener("click", e => { const a = e.target.closest("[data
 /* ---------- checkout: opens the Stripe payment form page ---------- */
 $("#checkout").addEventListener("click", () => { if (cart.length) location.href = "checkout.html"; });
 
-/* ---------- custom plaque ---------- */
+/* ---------- custom plaque / number plate ---------- */
 const COLORS = [["Royal blue", B], ["Truck red", R], ["Saffron", "#e39b00"], ["Emerald", G]];
-let pcol = COLORS[0];
+const PLATES = S.plates || {};
+let pcol = COLORS[0], mode = "name";
 const sw = $("#swatches");
 sw.innerHTML = COLORS.map((c, i) => `<button type="button" aria-label="${c[0]}" aria-pressed="${i === 0}" data-i="${i}" style="background:${c[1]}"></button>`).join("");
 sw.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pcol = COLORS[+b.dataset.i];
   sw.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#sign").style.background = pcol[1]; });
-const pname = $("#pname");
+const pname = $("#pname"), ptext = $("#ptext"), pcountry = $("#pcountry"), pregion = $("#pregion"), perr = $("#perr");
 pname.addEventListener("input", () => $("#signText").textContent = pname.value.trim() || "Your name");
-$("#plaquePrice").textContent = money(now(byId["name-plaque"]));
+
+pcountry.innerHTML = Object.entries(PLATES).map(([k, v]) => `<option value="${esc(k)}">${esc(v.label)}</option>`).join("");
+const fillRegions = () => {
+  const c = PLATES[pcountry.value] || {}, r = Object.entries(c.regions || {});
+  $("#pregionLabel").textContent = c.regionLabel || "Region";
+  pregion.innerHTML = r.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+  if (pcountry.value === "CA") pregion.value = "ON";
+  if (pcountry.value === "PK") pregion.value = "PB";
+  drawPlate();
+};
+const cleanPlate = v => v.toUpperCase().replace(/[^A-Z0-9 -]/g, "").replace(/\s+/g, " ").slice(0, 8);
+const drawPlate = () => {
+  const c = PLATES[pcountry.value] || {}, region = (c.regions || {})[pregion.value] || "";
+  $("#plate").className = `plate pl-${pcountry.value}`;
+  $("#plateTop").textContent = region;
+  $("#plateText").textContent = cleanPlate(ptext.value).trim() || "ABC 123";
+  $("#plateBot").textContent = c.label || "";
+  $("#plateBand").textContent = { PK: "PAK", GB: "UK", AE: "UAE" }[pcountry.value] || "";
+};
+pcountry.addEventListener("change", fillRegions);
+pregion.addEventListener("change", drawPlate);
+ptext.addEventListener("input", () => { const v = cleanPlate(ptext.value); if (v !== ptext.value) ptext.value = v; drawPlate(); });
+fillRegions();
+
+const setMode = m => {
+  mode = m === "plate" ? "plate" : "name"; perr.textContent = "";
+  document.querySelectorAll(".modes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  const plate = mode === "plate";
+  $("#nameFields").hidden = plate; $("#plateFields").hidden = !plate;
+  $("#sign").hidden = plate; $("#plate").hidden = !plate; $("#plateNote").hidden = !plate;
+  $("#customTitle").textContent = plate ? "Your own number plate." : "Your name, in truck-art style.";
+  $("#customSub").textContent = plate
+    ? "Pick your country and province or state, type your text, and we make a plate in that style. A great gift for car lovers and anyone missing home."
+    : "A bold, colourful plaque for your home, shop, car or a gift. Type the name, choose a colour, and we make it just for you.";
+  $("#pbtn").textContent = plate ? "Add plate to cart" : "Add plaque to cart";
+  $("#plaquePrice").textContent = money(now(byId[plate ? "number-plate" : "name-plaque"]));
+};
+document.querySelector(".modes").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); });
+document.addEventListener("click", e => { const a = e.target.closest("a[data-mode]"); if (a) setMode(a.dataset.mode); });
+setMode("name");
+
 $("#plaqueForm").addEventListener("submit", e => {
-  e.preventDefault();
+  e.preventDefault(); perr.textContent = "";
+  if (mode === "plate") {
+    const t = cleanPlate(ptext.value).trim();
+    if (!t) { perr.textContent = "Please type the text for your plate."; ptext.focus(); return; }
+    add({ id: "number-plate", text: t, country: pcountry.value, region: pregion.value }, `“${t}” plate`);
+    return;
+  }
   const t = pname.value.trim().replace(/\s+/g, " ");
-  if (!t) { pname.focus(); return; }
+  if (!t) { perr.textContent = "Please type a name for your plaque."; pname.focus(); return; }
   add({ id: "name-plaque", text: t, color: pcol[0] }, `“${t}” plaque`);
 });
+const extraOf = l => {
+  if (!l.text) return null;
+  if (l.country) { const c = PLATES[l.country] || {}, r = (c.regions || {})[l.region]; return `“${esc(l.text)}” · ${esc(r ? r + ", " : "")}${esc(c.label || "")}`; }
+  return `“${esc(l.text)}” · ${esc(l.color)}`;
+};
+
+/* ---------- reviews (real ones only, from products.js) ---------- */
+const RV = (S.reviews || []).filter(r => r && r.text && r.name);
+if (RV.length) {
+  const stars = n => `<span class="stars" aria-label="${n} out of 5 stars">${"★".repeat(n)}<i>${"★".repeat(5 - n)}</i></span>`;
+  $("#rgrid").innerHTML = RV.map(r => { const n = Math.max(1, Math.min(5, Math.round(r.stars || 5)));
+    return `<figure class="rv reveal">${stars(n)}<blockquote>${esc(r.text)}</blockquote><figcaption><b>${esc(r.name)}</b>${r.place ? `<span>${esc(r.place)}</span>` : ""}${r.product ? `<span class="rp">${esc(r.product)}</span>` : ""}</figcaption></figure>`; }).join("");
+  const avg = RV.reduce((s, r) => s + Math.max(1, Math.min(5, r.stars || 5)), 0) / RV.length;
+  $("#rsum").textContent = `${avg.toFixed(1)} out of 5 from ${RV.length} ${RV.length === 1 ? "review" : "reviews"}`;
+  $("#reviews").hidden = false;
+}
 
 /* ---------- hero: sale, collage, ticker, instagram ---------- */
 if (SALE) { $("#salePct").textContent = `${SALE.percent}% OFF`; $("#saleLabel").textContent = SALE.label; } else $("#salePill").hidden = true;
 const burst = SALE ? `<div class="burst"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="${R}" stroke="${K}" stroke-width="3" d="${Array.from({length: 32}, (_, i) => { const r = i % 2 ? 40 : 48, a = i * Math.PI / 16; return (i ? "L" : "M") + (50 + r * Math.cos(a)).toFixed(1) + " " + (50 + r * Math.sin(a)).toFixed(1); }).join("") + "Z"}"/></svg><span><b>${SALE.percent}%</b>OFF</span></div>` : "";
 $("#collage").innerHTML = (S.featured || []).filter(id => byId[id]).slice(0, 3).map(id => { const p = byId[id];
   return `<a class="pc" href="#shop" data-view="${esc(p.id)}"><div class="pic t-${p.tint}">${picture(p)}</div><div class="nm"><span>${esc(p.name)}</span><span>${SALE ? `<span class="price sale" style="font-size:17px">${money(now(p))}</span>` : money(p.price)}</span></div></a>`; }).join("") + burst;
-const tk = [SALE ? `${SALE.label}: ${SALE.percent}% off everything` : "Handcrafted heritage art", "Truck art", "Mosques", "Landmarks", "Mountains", "3D city maps", "Custom name plaques"];
+const tk = [SALE ? `${SALE.label}: ${SALE.percent}% off everything` : "Handcrafted heritage art", "Truck art", "Mosques", "Landmarks", "Mountains", "3D city maps", "Custom name plaques", "Custom number plates"];
 const tline = tk.map(x => `<span>${esc(x)}</span><i>✦</i>`).join("");
 $("#ticker").innerHTML = tline + tline + tline + tline;
 $("#igrid").innerHTML = (S.instagram || []).slice(0, 6).map(x => {

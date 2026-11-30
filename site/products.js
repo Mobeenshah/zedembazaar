@@ -10,6 +10,10 @@
    - To add a photo: put it in /img and add  "photo": "img/your-photo.jpg"
    - parcels = packed box weight (kg) and size (cm) per category, for live shipping quotes
    - shipping = backup rates (only used if live quotes fail) and the countries you ship to
+   - plates = countries and provinces/states offered for the Custom Number Plate
+   - reviews = REAL customer reviews only, e.g.
+       {"name": "Ayesha K.", "place": "Mississauga, ON", "stars": 5, "product": "Faisal Masjid", "text": "..."}
+     The reviews section stays hidden while this list is empty.
    ===================================================================== */
 var ZB = /*DATA*/{
   "products": [
@@ -56,7 +60,8 @@ var ZB = /*DATA*/{
     {"id":"tissue-box","name":"Truck-Art Tissue Box Cover","cat":"Home","price":3800,"size":"134 × 74 × 62 mm","art":"tissue","tint":"red"},
     {"id":"peacock","name":"Peacock Wall Hanging","cat":"Home","price":2800,"size":"112 × 95 mm","art":"peacock","tint":"grn"},
     {"id":"keychains","name":"Rosette Keychain","cat":"Gifts","price":900,"size":"Rosette or truck-front design","art":"keychain","tint":"blue"},
-    {"id":"name-plaque","name":"Custom Name Plaque","cat":"Gifts","price":2500,"size":"Your name in truck-art style","art":"plaque","tint":"blue","custom":true}
+    {"id":"name-plaque","name":"Custom Name Plaque","cat":"Gifts","price":2500,"size":"Your name in truck-art style","art":"plaque","tint":"blue","custom":true},
+    {"id":"number-plate","name":"Custom Number Plate","cat":"Gifts","price":2500,"size":"Your text on a plate styled for your country and province or state","art":"plate","tint":"saf","custom":true,"plate":true}
   ],
   "shop": {
     "currency": "cad",
@@ -186,18 +191,151 @@ var ZB = /*DATA*/{
       "map-toronto"
     ],
     "instagram": [
-      {"photo": "img/truck-2.jpg", "alt": "Pakistani truck model on a truck-art tablecloth with chai"},
-      {"photo": "img/faisal-masjid-window.jpg", "alt": "Faisal Masjid model on a window sill"},
-      {"photo": "img/truck-4.jpg", "alt": "Back of the Pakistani truck with Urdu lettering and a Lahore number plate"},
-      {"photo": "img/faisal-masjid.jpg", "alt": "Faisal Masjid model with a cup of chai"},
-      {"photo": "img/truck-3.jpg", "alt": "Pakistani truck model on a block-print table runner"},
-      {"photo": "img/truck-1.jpg", "alt": "Red, green and orange 3D printed Pakistani truck"}
+      {
+        "photo": "img/truck-2.jpg",
+        "alt": "Pakistani truck model on a truck-art tablecloth with chai"
+      },
+      {
+        "photo": "img/faisal-masjid-window.jpg",
+        "alt": "Faisal Masjid model on a window sill"
+      },
+      {
+        "photo": "img/truck-4.jpg",
+        "alt": "Back of the Pakistani truck with Urdu lettering and a Lahore number plate"
+      },
+      {
+        "photo": "img/faisal-masjid.jpg",
+        "alt": "Faisal Masjid model with a cup of chai"
+      },
+      {
+        "photo": "img/truck-3.jpg",
+        "alt": "Pakistani truck model on a block-print table runner"
+      },
+      {
+        "photo": "img/truck-1.jpg",
+        "alt": "Red, green and orange 3D printed Pakistani truck"
+      }
     ],
     "links": {
       "instagram": "https://instagram.com/zedembazaar",
       "whatsapp": "",
       "email": ""
-    }
+    },
+    "plates": {
+      "CA": {
+        "label": "Canada",
+        "regionLabel": "Province or territory",
+        "regions": {
+          "AB": "Alberta",
+          "BC": "British Columbia",
+          "MB": "Manitoba",
+          "NB": "New Brunswick",
+          "NL": "Newfoundland and Labrador",
+          "NS": "Nova Scotia",
+          "NT": "Northwest Territories",
+          "NU": "Nunavut",
+          "ON": "Ontario",
+          "PE": "Prince Edward Island",
+          "QC": "Quebec",
+          "SK": "Saskatchewan",
+          "YT": "Yukon"
+        }
+      },
+      "US": {
+        "label": "United States",
+        "regionLabel": "State",
+        "regions": {
+          "AL": "Alabama",
+          "AK": "Alaska",
+          "AZ": "Arizona",
+          "AR": "Arkansas",
+          "CA": "California",
+          "CO": "Colorado",
+          "CT": "Connecticut",
+          "DE": "Delaware",
+          "DC": "District of Columbia",
+          "FL": "Florida",
+          "GA": "Georgia",
+          "HI": "Hawaii",
+          "ID": "Idaho",
+          "IL": "Illinois",
+          "IN": "Indiana",
+          "IA": "Iowa",
+          "KS": "Kansas",
+          "KY": "Kentucky",
+          "LA": "Louisiana",
+          "ME": "Maine",
+          "MD": "Maryland",
+          "MA": "Massachusetts",
+          "MI": "Michigan",
+          "MN": "Minnesota",
+          "MS": "Mississippi",
+          "MO": "Missouri",
+          "MT": "Montana",
+          "NE": "Nebraska",
+          "NV": "Nevada",
+          "NH": "New Hampshire",
+          "NJ": "New Jersey",
+          "NM": "New Mexico",
+          "NY": "New York",
+          "NC": "North Carolina",
+          "ND": "North Dakota",
+          "OH": "Ohio",
+          "OK": "Oklahoma",
+          "OR": "Oregon",
+          "PA": "Pennsylvania",
+          "RI": "Rhode Island",
+          "SC": "South Carolina",
+          "SD": "South Dakota",
+          "TN": "Tennessee",
+          "TX": "Texas",
+          "UT": "Utah",
+          "VT": "Vermont",
+          "VA": "Virginia",
+          "WA": "Washington",
+          "WV": "West Virginia",
+          "WI": "Wisconsin",
+          "WY": "Wyoming"
+        }
+      },
+      "PK": {
+        "label": "Pakistan",
+        "regionLabel": "Province",
+        "regions": {
+          "PB": "Punjab",
+          "SD": "Sindh",
+          "KP": "Khyber Pakhtunkhwa",
+          "BA": "Balochistan",
+          "IS": "Islamabad",
+          "GB": "Gilgit-Baltistan",
+          "AJK": "Azad Kashmir"
+        }
+      },
+      "GB": {
+        "label": "United Kingdom",
+        "regionLabel": "Nation",
+        "regions": {
+          "ENG": "England",
+          "SCT": "Scotland",
+          "WLS": "Wales",
+          "NIR": "Northern Ireland"
+        }
+      },
+      "AE": {
+        "label": "United Arab Emirates",
+        "regionLabel": "Emirate",
+        "regions": {
+          "DXB": "Dubai",
+          "AUH": "Abu Dhabi",
+          "SHJ": "Sharjah",
+          "AJM": "Ajman",
+          "UAQ": "Umm Al Quwain",
+          "RAK": "Ras Al Khaimah",
+          "FUJ": "Fujairah"
+        }
+      }
+    },
+    "reviews": []
   }
 }/*END*/;
 if (typeof window !== "undefined") { window.PRODUCTS = ZB.products; window.SHOP = ZB.shop; }

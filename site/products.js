@@ -26,7 +26,7 @@ var ZB = /*DATA*/{
     {"id":"al-aqsa","name":"Masjid Al-Aqsa","cat":"Mosques","price":3000,"size":"Dome of the Rock, Jerusalem","art":"mosque","tint":"saf","dome":"#c9ced8","minarets":1,"photo":"img/al-aqsa-main.jpg","photos":["img/al-aqsa-2.jpg","img/al-aqsa-3.jpg","img/al-aqsa-1.jpg"]},
     {"id":"badshahi","name":"Badshahi Mosque","cat":"Mosques","price":3000,"size":"Lahore, Pakistan","art":"mosque","tint":"red","dome":"#ffffff"},
     {"id":"nabawi","name":"Masjid an-Nabawi","cat":"Mosques","price":3000,"size":"Madinah, with the green dome","art":"mosque","tint":"grn","dome":"#1e8a4c"},
-    {"id":"sheikh-zayed","name":"Sheikh Zayed Grand Mosque","cat":"Mosques","price":3000,"size":"Abu Dhabi, UAE","art":"mosque","tint":"grn","dome":"#ffffff"},
+    {"id":"sheikh-zayed","name":"Sheikh Zayed Grand Mosque","cat":"Mosques","price":3000,"size":"Abu Dhabi, UAE","art":"mosque","tint":"grn","dome":"#ffffff","photo":"img/sheikh-zayed-main.jpg","photos":["img/sheikh-zayed-1.jpg","img/sheikh-zayed-2.jpg"]},
     {"id":"hagia-sophia","name":"Hagia Sophia","cat":"Mosques","price":3000,"size":"Istanbul, pairs with the Sultan Ahmed Mosque","art":"mosque","tint":"saf","dome":"#ffd27a"},
     {"id":"wazir-khan","name":"Wazir Khan Mosque","cat":"Mosques","price":3000,"size":"Lahore, Pakistan","art":"mosque","tint":"red","dome":"#ffffff"},
     {"id":"hassan-ii","name":"Hassan II Mosque","cat":"Mosques","price":3000,"size":"Casablanca, Morocco","art":"mosque","tint":"blue","dome":"#1e8a4c","minarets":1},

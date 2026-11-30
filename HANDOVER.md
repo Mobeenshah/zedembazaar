@@ -120,7 +120,13 @@ Plain HTML/CSS/JS, no framework or build step. Files in `public/`:
 
 ---
 
-## 6. Cloudflare migration: DONE in code (Nov 30): waiting on the owner's one-time setup
+## 6. Cloudflare: LIVE (Nov 30)
+
+- Live URL: **https://zedembazaar.zedembazaar.workers.dev**. It's deployed as a Cloudflare **Worker** with static assets (via `wrangler.jsonc`), auto-built from GitHub `Mobeenshah/zedembazaar` `main`. `keep_vars: true` keeps the dashboard variables.
+- Sandbox test purchase succeeded: keychain $7.65 + UPS Standard $10.76 (live Shippo test quote) = $18.41, paid.
+- Next: live Stripe key, live Shippo token, Instagram bio, delete Netlify, optional custom domain.
+
+### Earlier packaging notes
 
 **Final package: `zedem-bazaar/`** (site in `zedem-bazaar/site/`, owner steps in `zedem-bazaar/README.md`).
 - `site/_worker.js`: ports checkout.js + quotes.js, reads prices from `/products.js` at runtime, `POST /api/checkout`, everything else goes to the static assets.

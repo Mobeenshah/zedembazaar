@@ -1,7 +1,7 @@
 // Used only if this repo is deployed as a Cloudflare *Worker* (Workers Builds).
 // A Cloudflare *Pages* project ignores this file and uses site/_worker.js + site/_routes.json directly.
 {
-  "name": "zedembazaar",
+  "name": "shop",
   "main": "site/_worker.js",
   "compatibility_date": "2026-11-01",
   "assets": {

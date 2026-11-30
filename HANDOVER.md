@@ -122,7 +122,7 @@ Plain HTML/CSS/JS, no framework or build step. Files in `public/`:
 
 ## 6. Cloudflare: LIVE (Nov 30)
 
-- Live URL: **https://zedembazaar.zedembazaar.workers.dev**. It's deployed as a Cloudflare **Worker** with static assets (via `wrangler.jsonc`), auto-built from GitHub `Mobeenshah/zedembazaar` `main`. `keep_vars: true` keeps the dashboard variables.
+- Live URL: **https://shop.zedembazaar.workers.dev**. It's deployed as a Cloudflare **Worker** with static assets (via `wrangler.jsonc`), auto-built from GitHub `Mobeenshah/zedembazaar` `main`. `keep_vars: true` keeps the dashboard variables.
 - Sandbox test purchase succeeded: keychain $7.65 + UPS Standard $10.76 (live Shippo test quote) = $18.41, paid.
 - Next: live Stripe key, live Shippo token, Instagram bio, delete Netlify, optional custom domain.
 

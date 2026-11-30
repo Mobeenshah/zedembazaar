@@ -11,6 +11,7 @@
    - parcels = packed box weight (kg) and size (cm) per category, for live shipping quotes
    - shipping = backup rates (only used if live quotes fail) and the countries you ship to
    - plates = countries and provinces/states offered for the Custom Number Plate
+   - instagram = photos for "Fresh from the workshop". One per piece: each "product" may appear only once.
    - reviews = REAL customer reviews only, e.g.
        {"name": "Ayesha K.", "place": "Mississauga, ON", "stars": 5, "product": "Faisal Masjid", "text": "..."}
      The reviews section stays hidden while this list is empty.
@@ -191,30 +192,11 @@ var ZB = /*DATA*/{
       "map-toronto"
     ],
     "instagram": [
-      {
-        "photo": "img/truck-2.jpg",
-        "alt": "Pakistani truck model on a truck-art tablecloth with chai"
-      },
-      {
-        "photo": "img/faisal-masjid-window.jpg",
-        "alt": "Faisal Masjid model on a window sill"
-      },
-      {
-        "photo": "img/truck-4.jpg",
-        "alt": "Back of the Pakistani truck with Urdu lettering and a Lahore number plate"
-      },
-      {
-        "photo": "img/faisal-masjid.jpg",
-        "alt": "Faisal Masjid model with a cup of chai"
-      },
-      {
-        "photo": "img/truck-3.jpg",
-        "alt": "Pakistani truck model on a block-print table runner"
-      },
-      {
-        "photo": "img/truck-1.jpg",
-        "alt": "Red, green and orange 3D printed Pakistani truck"
-      }
+      {"photo": "img/truck-2.jpg", "product": "truck", "alt": "Pakistani truck model on a truck-art tablecloth with chai"},
+      {"photo": "img/sultan-ahmed-2.jpg", "product": "sultan-ahmed", "alt": "Sultan Ahmed Mosque model on an Istanbul rooftop with Turkish tea"},
+      {"photo": "img/faisal-masjid.jpg", "product": "faisal", "alt": "Faisal Masjid model with a cup of chai"},
+      {"photo": "img/al-aqsa-2.jpg", "product": "al-aqsa", "alt": "Masjid Al-Aqsa model on a Jerusalem rooftop with tea and baklava"},
+      {"photo": "img/sheikh-zayed-1.jpg", "product": "sheikh-zayed", "alt": "Sheikh Zayed Grand Mosque model on an Abu Dhabi terrace with Arabic coffee"}
     ],
     "links": {
       "instagram": "https://instagram.com/zedembazaar",

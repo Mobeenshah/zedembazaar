@@ -269,12 +269,20 @@ $("#collage").innerHTML = (S.featured || []).filter(id => byId[id]).slice(0, 3).
 const tk = [SALE ? `${SALE.label}: ${SALE.percent}% off everything` : "Handcrafted heritage art", "Truck art", "Mosques", "Landmarks", "Mountains", "3D city maps", "Custom name plaques", "Custom number plates"];
 const tline = tk.map(x => `<span>${esc(x)}</span><i>✦</i>`).join("");
 $("#ticker").innerHTML = tline + tline + tline + tline;
-$("#igrid").innerHTML = (S.instagram || []).slice(0, 6).map(x => {
-  const p = typeof x === "string" ? byId[x] : null, link = (x && x.link) || L0;
-  if (p) return `<a class="ig t-${p.tint}" href="${esc(link)}" aria-label="${esc(p.name)} on Instagram">${picture(p)}</a>`;
-  if (x && x.photo) return `<a class="ig" href="${esc(link)}"><img src="${esc(x.photo)}" alt="${esc(x.alt || "Zedem Bazaar piece")}" loading="lazy"></a>`;
-  return "";
-}).join("");
+{
+  const seen = new Set(), tiles = [];
+  for (const x of S.instagram || []) {
+    const key = typeof x === "string" ? x : (x && (x.product || x.photo));
+    if (!key || seen.has(key)) continue;           // never show the same piece twice
+    seen.add(key);
+    const p = typeof x === "string" ? byId[x] : null, link = (x && x.link) || L0;
+    if (p) tiles.push(`<a class="ig t-${p.tint}" href="${esc(link)}" aria-label="${esc(p.name)} on Instagram">${picture(p)}</a>`);
+    else if (x && x.photo) tiles.push(`<a class="ig" href="${esc(link)}"><img src="${esc(x.photo)}" alt="${esc(x.alt || "Zedem Bazaar piece")}" loading="lazy"></a>`);
+    if (tiles.length === 6) break;
+  }
+  if (tiles.length % 3) tiles.push(`<a class="ig follow" href="${esc(L0)}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><b>More on Instagram</b><small>@zedembazaar</small></span></a>`);
+  $("#igrid").innerHTML = tiles.join("");
+}
 
 /* ---------- misc ---------- */
 let tt;

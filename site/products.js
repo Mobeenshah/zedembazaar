@@ -219,7 +219,7 @@ var ZB = /*DATA*/{
     "links": {
       "instagram": "https://instagram.com/zedembazaar",
       "whatsapp": "",
-      "email": ""
+      "email": "zedembazaar@gmail.com"
     },
     "plates": {
       "CA": {

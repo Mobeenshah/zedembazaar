@@ -150,13 +150,14 @@ async function quote(cart, to, env, C, ctx) {
   const handling = Math.max(0, parseInt(env.SHIPPING_HANDLING_CENTS || "0", 10) || 0);
   rates = (rates || []).filter(x => x.cents != null && x.cents > 0).map(x => ({ ...x, cents: x.cents + handling }));
   if (!rates.length) return fallback;
-  // Each carrier's cheapest service, plus the overall fastest. Up to 5, cheapest first.
-  const byCarrier = {};
-  for (const x of rates) if (!byCarrier[x.provider] || x.cents < byCarrier[x.provider].cents) byCarrier[x.provider] = x;
-  const picks = Object.values(byCarrier);
-  const fastest = rates.filter(x => x.max).sort((p, q) => p.max - q.max || p.cents - q.cents)[0];
-  if (fastest && !picks.includes(fastest)) picks.push(fastest);
-  return picks.sort((p, q) => p.cents - q.cents).slice(0, 5);
+  // Every distinct service (cheapest copy of each), cheapest first, up to 5, always keeping the fastest.
+  const byName = {};
+  for (const x of rates) if (!byName[x.name] || x.cents < byName[x.name].cents) byName[x.name] = x;
+  const all = Object.values(byName).sort((p, q) => p.cents - q.cents);
+  const picks = all.slice(0, 5);
+  const fastest = all.filter(x => x.max).sort((p, q) => p.max - q.max || p.cents - q.cents)[0];
+  if (fastest && !picks.includes(fastest)) picks[picks.length - 1] = fastest;
+  return picks.sort((p, q) => p.cents - q.cents);
 }
 
 /* ---------- POST /api/checkout ---------- */

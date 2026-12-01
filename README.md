@@ -38,13 +38,8 @@ In the Pages project, go to **Settings → Variables and Secrets → Add**. Use 
 | Name | Value |
 |---|---|
 | `STRIPE_SECRET_KEY` | `sk_test_…` from the Stripe sandbox (switch to `sk_live_…` once Stripe activates the account) |
-| `SHIPPO_API_KEY` | `shippo_test_…` (switch to `shippo_live_…` when Shippo issues it) |
-| `SHIP_FROM_STREET` | your street address |
-| `SHIP_FROM_CITY` | your city |
-| `SHIP_FROM_PROVINCE` | `ON` |
-| `SHIP_FROM_POSTAL` | your postal code |
-| `SHIP_FROM_PHONE` | your phone number |
-| `SHIP_FROM_EMAIL` | your email |
+| `CHITCHATS_CLIENT_ID` | your Chit Chats client ID (the number in your Chit Chats dashboard web address) |
+| `CHITCHATS_ACCESS_TOKEN` | **Secret**: Chit Chats → Settings → Account → API Access Tokens → create one |
 | `SHIPPING_HANDLING_CENTS` | optional; for example `200` adds $2 to every shipping quote |
 
 Variables only apply to the **next** deployment. After saving them, redeploy once:
@@ -62,7 +57,7 @@ This is the only repeat step.
    - CVC **123**
 4. Check that the payment appears in the Stripe sandbox under **Payments**, with your shipping address.
 
-If Shippo can't quote, checkout still works and uses the backup rates: Canada $12, US $18, International $35.
+If Chit Chats can't quote, checkout still works and uses the backup rates: Canada $12, US $18, International $35. (Shippo is still supported but only used if the Chit Chats variables are not set.)
 
 ## Last steps
 - Put the `….pages.dev` link in your Instagram bio.

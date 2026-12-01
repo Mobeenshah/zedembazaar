@@ -1,11 +1,13 @@
 // Zedem Bazaar: Cloudflare Pages worker (advanced mode).
-//   POST /api/checkout  → creates a Stripe hosted Checkout Session (address first + live Shippo quotes)
+//   POST /api/checkout  → creates a Stripe hosted Checkout Session (address first + live shipping quotes)
 //   everything else     → the static site
 //
 // Cloudflare Pages → your project → Settings → Variables and Secrets:
 //   STRIPE_SECRET_KEY       required. sk_test_… while testing, sk_live_… when live
-//   SHIPPO_API_KEY          shippo_test_… / shippo_live_…
-//   SHIP_FROM_STREET, SHIP_FROM_CITY, SHIP_FROM_PROVINCE, SHIP_FROM_POSTAL, SHIP_FROM_PHONE, SHIP_FROM_EMAIL
+//   CHITCHATS_CLIENT_ID     Chit Chats client ID (the number in your dashboard URLs)
+//   CHITCHATS_ACCESS_TOKEN  Chit Chats API access token (Settings → Account → API Access Tokens)  [Secret]
+//   CHITCHATS_BASE_URL      optional, e.g. https://staging.chitchats.com for testing
+//   (Shippo is used only when Chit Chats isn't set: SHIPPO_API_KEY + SHIP_FROM_STREET/CITY/PROVINCE/POSTAL/PHONE/EMAIL)
 //   SHIPPING_HANDLING_CENTS optional, added to every shipping quote
 //   STRIPE_AUTOMATIC_TAX    optional. "true" once Stripe Tax is set up
 //
@@ -39,7 +41,7 @@ async function loadCatalogue(env, request) {
   return catalogue;
 }
 
-/* ---------- shipping quotes (Shippo, with zone-rate fallback) ---------- */
+/* ---------- shipping quotes (Chit Chats or Shippo, with zone-rate fallback) ---------- */
 // Everything in one box: total weight + packaging, largest footprint, stacked height.
 function parcelFor(cart, C) {
   const P = C.shop.parcels || {};
@@ -49,16 +51,70 @@ function parcelFor(cart, C) {
     const s = p.parcel || P[p.cat] || P.default || { kg: 0.4, l: 20, w: 15, h: 15 };
     kg += s.kg * qty; L = Math.max(L, s.l); W = Math.max(W, s.w); H += s.h * qty;
   }
-  H = Math.min(Math.max(H, 5), 100);
-  return { length: String(L || 20), width: String(W || 15), height: String(H), distance_unit: "cm", weight: kg.toFixed(2), mass_unit: "kg" };
+  return { kg, l: L || 20, w: W || 15, h: Math.min(Math.max(H, 5), 100) };
 }
 
-async function quote(cart, to, env, C) {
-  const zone = C.zoneFor(to.country);
-  const fallback = [{ name: `Shipping to ${zone.label}`, cents: zone.price, days: null }];
-  if (!env.SHIPPO_API_KEY || !env.SHIP_FROM_STREET || !env.SHIP_FROM_CITY || !env.SHIP_FROM_POSTAL) return fallback;
+const timed = async (url, init, ms = 9000) => {
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), ms);
+  try { return await fetch(url, { ...init, signal: ctrl.signal }); } finally { clearTimeout(t); }
+};
+// "2-9 business days" → {min:2,max:9}; "3 business days" → {min:3,max:3}
+const daysFrom = txt => {
+  const m = String(txt || "").match(/(\d+)\s*(?:-|–|to)\s*(\d+)/) || String(txt || "").match(/(\d+)/);
+  if (!m) return {};
+  const min = +m[1], max = +(m[2] || m[1]);
+  return min > 0 && max >= min ? { min, max } : {};
+};
 
-  const CUR = C.shop.currency.toUpperCase();
+// Chit Chats: create a draft shipment with postage_type "unknown", read its rates, then delete the draft.
+async function chitChatsRates(cart, to, env, C, ctx) {
+  const base = `${(env.CHITCHATS_BASE_URL || "https://chitchats.com").replace(/\/+$/, "")}/api/v1/clients/${encodeURIComponent(env.CHITCHATS_CLIENT_ID)}/shipments`;
+  const headers = { Authorization: env.CHITCHATS_ACCESS_TOKEN, "Content-Type": "application/json; charset=utf-8" };
+  const box = parcelFor(cart, C);
+  const items = cart.map(({ id, qty }) => ({ p: C.byId[id], qty })).filter(x => x.p);
+  const total = items.reduce((s, x) => s + C.now(x.p) * x.qty, 0) / 100;
+  const body = {
+    name: to.name, address_1: to.line1, address_2: to.line2 || "", city: to.city,
+    province_code: to.state || "", postal_code: to.postal_code, country_code: to.country,
+    phone: to.phone || "", email: to.email || "",
+    package_contents: "merchandise", description: "3D printed decorative model",
+    value: total.toFixed(2), value_currency: "cad",
+    package_type: "parcel", size_unit: "cm", size_x: box.l, size_y: box.w, size_z: box.h,
+    weight_unit: "g", weight: Math.round(box.kg * 1000),
+    postage_type: "unknown", ship_date: "today"
+  };
+  if (to.country !== "CA" && to.country !== "US")
+    body.line_items = items.map(x => ({ quantity: x.qty, description: x.p.name.slice(0, 50), value_amount: (C.now(x.p) / 100).toFixed(2), currency_code: "cad", origin_country: "CA" }));
+
+  const r = await timed(base, { method: "POST", headers, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { console.error("Chit Chats error:", r.status, JSON.stringify(d).slice(0, 500)); return null; }
+  let ship = d.shipment || d;
+  const id = ship && ship.id;
+  try {
+    if (id && !(ship.rates && ship.rates.length)) {              // rates not in the create response: read the shipment
+      const g = await timed(`${base}/${encodeURIComponent(id)}`, { headers });
+      const gd = await g.json().catch(() => ({}));
+      ship = gd.shipment || gd;
+    }
+  } finally {
+    if (id) {                                                     // drafts are free, but tidy up so the dashboard stays clean
+      const del = timed(`${base}/${encodeURIComponent(id)}`, { method: "DELETE", headers }).catch(e => console.error("Chit Chats delete failed:", e && e.message));
+      ctx && ctx.waitUntil ? ctx.waitUntil(del) : await del;
+    }
+  }
+  const rates = (ship && ship.rates) || [];
+  console.log("Chit Chats returned", rates.length, "rates:", rates.map(x => `${x.postage_type} ${x.payment_amount || x.purchase_amount}`).join(", "));
+  return rates.map(x => {
+    const amt = parseFloat(x.payment_amount || x.purchase_amount);
+    return { cents: Number.isFinite(amt) ? Math.round(amt * 100) : null, provider: x.postage_carrier_type || "chitchats",
+      name: x.postage_description || x.postage_type || "Shipping", ...daysFrom(x.delivery_time_description) };
+  });
+}
+
+// Shippo (kept as an option; used only if Chit Chats isn't set up).
+async function shippoRates(cart, to, env, C) {
+  const CUR = C.shop.currency.toUpperCase(), box = parcelFor(cart, C);
   const toCents = r => {
     if ((r.currency_local || "").toUpperCase() === CUR && r.amount_local) return Math.round(parseFloat(r.amount_local) * 100);
     if ((r.currency || "").toUpperCase() === CUR && r.amount) return Math.round(parseFloat(r.amount) * 100);
@@ -69,40 +125,42 @@ async function quote(cart, to, env, C) {
       zip: env.SHIP_FROM_POSTAL, country: "CA", phone: env.SHIP_FROM_PHONE || "", email: env.SHIP_FROM_EMAIL || "" },
     address_to: { name: to.name || "Customer", street1: to.line1 || "", street2: to.line2 || "", city: to.city || "",
       state: to.state || "", zip: to.postal_code || "", country: to.country, phone: to.phone || "", email: to.email || "" },
-    parcels: [parcelFor(cart, C)],
+    parcels: [{ length: String(box.l), width: String(box.w), height: String(box.h), distance_unit: "cm", weight: box.kg.toFixed(2), mass_unit: "kg" }],
     async: false
   };
-  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 8000);
+  const r = await timed("https://api.goshippo.com/shipments/", {
+    method: "POST", headers: { Authorization: `ShippoToken ${env.SHIPPO_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify(body)
+  }, 7000);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { console.error("Shippo error:", JSON.stringify(d).slice(0, 500)); return null; }
+  console.log("Shippo returned", (d.rates || []).length, "rates from:", [...new Set((d.rates || []).map(x => x.provider))].join(", ") || "none");
+  return (d.rates || []).map(x => ({ cents: toCents(x), provider: x.provider || "",
+    name: `${x.provider || ""} ${(x.servicelevel && x.servicelevel.name) || ""}`.trim(),
+    ...(x.estimated_days ? { min: x.estimated_days, max: x.estimated_days + 2 } : {}) }));
+}
+
+async function quote(cart, to, env, C, ctx) {
+  const zone = C.zoneFor(to.country);
+  const fallback = [{ name: `Shipping to ${zone.label}`, cents: zone.price }];
+  let rates = null;
   try {
-    const r = await fetch("https://api.goshippo.com/shipments/", {
-      method: "POST", signal: ctrl.signal,
-      headers: { Authorization: `ShippoToken ${env.SHIPPO_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify(body)
-    });
-    const d = await r.json();
-    if (!r.ok) { console.error("Shippo error:", JSON.stringify(d).slice(0, 500)); return fallback; }
-    console.log("Shippo returned", (d.rates || []).length, "rates from:", [...new Set((d.rates || []).map(x => x.provider))].join(", ") || "none", "|", (d.messages || []).map(m => m.text).join(" | "));
-    const handling = Math.max(0, parseInt(env.SHIPPING_HANDLING_CENTS || "0", 10) || 0);
-    const rates = (d.rates || []).map(x => ({
-      cents: toCents(x), days: x.estimated_days, provider: x.provider || "",
-      name: `${x.provider || ""} ${(x.servicelevel && x.servicelevel.name) || ""}`.trim()
-    })).filter(x => x.cents != null && x.cents > 0).map(x => ({ ...x, cents: x.cents + handling }));
-    if (!rates.length) return fallback;
-    // Each carrier's cheapest service, plus the overall fastest. Up to 5, cheapest first.
-    const byCarrier = {};
-    for (const x of rates) if (!byCarrier[x.provider] || x.cents < byCarrier[x.provider].cents) byCarrier[x.provider] = x;
-    const picks = Object.values(byCarrier);
-    const fastest = rates.filter(x => x.days).sort((p, q) => p.days - q.days || p.cents - q.cents)[0];
-    if (fastest && !picks.includes(fastest)) picks.push(fastest);
-    return picks.sort((p, q) => p.cents - q.cents).slice(0, 5);
-  } catch (err) {
-    console.error("Shippo request failed:", err && err.message);
-    return fallback;
-  } finally { clearTimeout(t); }
+    if (env.CHITCHATS_CLIENT_ID && env.CHITCHATS_ACCESS_TOKEN) rates = await chitChatsRates(cart, to, env, C, ctx);
+    else if (env.SHIPPO_API_KEY && env.SHIP_FROM_STREET && env.SHIP_FROM_CITY && env.SHIP_FROM_POSTAL) rates = await shippoRates(cart, to, env, C);
+  } catch (err) { console.error("Shipping quote failed:", err && err.message); rates = null; }
+  const handling = Math.max(0, parseInt(env.SHIPPING_HANDLING_CENTS || "0", 10) || 0);
+  rates = (rates || []).filter(x => x.cents != null && x.cents > 0).map(x => ({ ...x, cents: x.cents + handling }));
+  if (!rates.length) return fallback;
+  // Each carrier's cheapest service, plus the overall fastest. Up to 5, cheapest first.
+  const byCarrier = {};
+  for (const x of rates) if (!byCarrier[x.provider] || x.cents < byCarrier[x.provider].cents) byCarrier[x.provider] = x;
+  const picks = Object.values(byCarrier);
+  const fastest = rates.filter(x => x.max).sort((p, q) => p.max - q.max || p.cents - q.cents)[0];
+  if (fastest && !picks.includes(fastest)) picks.push(fastest);
+  return picks.sort((p, q) => p.cents - q.cents).slice(0, 5);
 }
 
 /* ---------- POST /api/checkout ---------- */
-async function checkout(request, env) {
+async function checkout(request, env, ctx) {
   if (request.method !== "POST") return json(405, { error: "Method not allowed" });
   const key = env.STRIPE_SECRET_KEY;
   if (!key) return json(500, { error: "Checkout isn't set up yet: the Stripe key is missing." });
@@ -178,7 +236,7 @@ async function checkout(request, env) {
   };
 
   try {
-    const options = await quote(cart, to, env, C);
+    const options = await quote(cart, to, env, C, ctx);
 
     // A Stripe customer carrying the address, so Stripe's page opens with it filled in.
     const c = new URLSearchParams({ name: to.name, email: to.email });
@@ -207,11 +265,11 @@ async function checkout(request, env) {
       f.append(`${k}[display_name]`, o.name.slice(0, 100));
       f.append(`${k}[fixed_amount][amount]`, String(o.cents));
       f.append(`${k}[fixed_amount][currency]`, C.shop.currency);
-      if (o.days) {
+      if (o.min && o.max) {
         f.append(`${k}[delivery_estimate][minimum][unit]`, "business_day");
-        f.append(`${k}[delivery_estimate][minimum][value]`, String(o.days));
+        f.append(`${k}[delivery_estimate][minimum][value]`, String(o.min));
         f.append(`${k}[delivery_estimate][maximum][unit]`, "business_day");
-        f.append(`${k}[delivery_estimate][maximum][value]`, String(o.days + 2));
+        f.append(`${k}[delivery_estimate][maximum][value]`, String(o.max));
       }
       if (TAX) f.append(`${k}[tax_behavior]`, "exclusive");
     });
@@ -226,9 +284,9 @@ async function checkout(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === "/api/checkout") return checkout(request, env);
+    if (url.pathname === "/api/checkout") return checkout(request, env, ctx);
     if (url.pathname.startsWith("/api/")) return json(404, { error: "Not found" });
     return env.ASSETS.fetch(request);
   }

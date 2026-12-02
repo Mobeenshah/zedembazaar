@@ -153,7 +153,10 @@ async function quote(cart, to, env, C, ctx) {
   // Every distinct service (cheapest copy of each), cheapest first, up to 5, always keeping the fastest.
   const byName = {};
   for (const x of rates) if (!byName[x.name] || x.cents < byName[x.name].cents) byName[x.name] = x;
-  const all = Object.values(byName).sort((p, q) => p.cents - q.cents);
+  // Drop any option that another option beats on both price and speed (e.g. a pricier, slower service).
+  const beats = (y, x) => y !== x && y.max && x.max && y.cents <= x.cents && y.max <= x.max && (y.cents < x.cents || y.max < x.max);
+  const opts = Object.values(byName);
+  const all = opts.filter(x => !opts.some(y => beats(y, x))).sort((p, q) => p.cents - q.cents);
   const picks = all.slice(0, 5);
   const fastest = all.filter(x => x.max).sort((p, q) => p.max - q.max || p.cents - q.cents)[0];
   if (fastest && !picks.includes(fastest)) picks[picks.length - 1] = fastest;

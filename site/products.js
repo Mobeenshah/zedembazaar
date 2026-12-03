@@ -189,7 +189,7 @@ var ZB = /*DATA*/{
     },
     "featured": [
       "truck",
-      "faisal",
+      "sultan-ahmed",
       "map-toronto",
       "everest"
     ],

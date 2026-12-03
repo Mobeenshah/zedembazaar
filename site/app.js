@@ -67,6 +67,26 @@ const drawChips = () => chips.innerHTML = cats.map(c => {
   const n = c === "All" ? P.length : P.filter(p => p.cat === c).length;
   return `<button type="button" data-c="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}<small>${n}</small></button>`;
 }).join("");
+/* ---------- "make me something else" requests ---------- */
+const IG_DM = "https://ig.me/m/" + (S.links.instagram || "").replace(/\/+$/, "").split("/").pop();
+const mailto = (subject, body) => `mailto:${S.links.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const contactBtns = (subject, body) => `${S.links.email ? `<a class="rq-btn" href="${esc(mailto(subject, body))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>Email us</a>` : ""}<a class="rq-btn" href="${esc(IG_DM)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>DM on Instagram</a>`;
+const ASK = {
+  "All": ["Have something else in mind?", "Another mountain, your own city, a landmark from home or a one-off gift: tell us your idea and we'll design it."],
+  "Truck art": ["Want another vehicle?", "A bus, bike, chingchi or your own truck design: tell us and we'll make it in truck-art style."],
+  "Mosques": ["Want another mosque?", "Your local masjid or a famous one we don't have yet: send us its name or a photo."],
+  "Landmarks": ["Want another landmark?", "A monument, tower or building that means something to you: tell us which one."],
+  "Mountains": ["Want a different mountain?", "Any peak in the world, framed with its name: tell us the mountain you climbed or love."],
+  "City maps": ["Want your own city?", "Any city, town or neighbourhood in 3D: tell us where, and what you'd like engraved on the frame."],
+  "Home": ["Want something else for your home?", "A different colour, size or a new piece: tell us what you're imagining."],
+  "Gifts": ["Looking for a special gift?", "Birthdays, weddings, Eid or a thank-you: tell us who it's for and we'll suggest or design something."]
+};
+const requestCard = () => {
+  const [h, t] = q ? [`Can't find “${q}”?`, "We can probably make it. Tell us what you're looking for."] : (ASK[cat] || ASK.All);
+  const subject = `Custom request${cat !== "All" ? `: ${cat}` : ""}`;
+  const body = `Hi Zedem Bazaar,\n\nI'd like to request${q ? ` "${q}"` : ""}: \n\n(Size, colour, text or anything else you'd like:)\n`;
+  return `<article class="card rq"><div class="rq-in"><span class="rq-ic" aria-hidden="true">✦</span><h3>${esc(h)}</h3><p>${esc(t)}</p><div class="rq-row">${contactBtns(subject, body)}</div></div></article>`;
+};
 const render = () => {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   let list = P.filter(p => (cat === "All" || p.cat === cat) &&
@@ -81,6 +101,7 @@ const render = () => {
      <div class="buy"><span class="pp">${priceHTML(p)}</span>
       ${p.custom ? `<a class="add" href="#custom" data-mode="${p.plate ? "plate" : "name"}">Personalise</a>` : `<button class="add" data-add="${esc(p.id)}">Add to cart</button>`}</div></div>
    </article>`).join("");
+  grid.insertAdjacentHTML("beforeend", requestCard());
   $("#empty").hidden = list.length > 0;
   $("#resultCount").textContent = `${list.length} ${list.length === 1 ? "piece" : "pieces"}${cat !== "All" ? " in " + cat : ""}${q ? ` matching “${q}”` : ""}`;
 };
@@ -158,6 +179,7 @@ const openPV = id => {
   pv.classList.toggle("multi", ph.length > 1);
   $("#pvCat").textContent = p.cat; $("#pvName").textContent = p.name; $("#pvSize").textContent = p.size;
   $("#pvPrice").innerHTML = priceHTML(p);
+  $("#pvAsk").innerHTML = `<span>Want it changed? A different size, colour or your own text:</span><div class="rq-row">${contactBtns(`About the ${p.name}`, `Hi Zedem Bazaar,\n\nI'm interested in the ${p.name}. I'd like:\n\n`)}</div>`;
   $("#pvAdd").textContent = p.plate ? "Design your plate" : p.custom ? "Personalise your plaque" : "Add to cart";
   if (pv.showModal) pv.showModal(); else pv.setAttribute("open", "");
   pvShow(0, false);
@@ -231,6 +253,7 @@ const setMode = m => {
 document.querySelector(".modes").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); });
 document.addEventListener("click", e => { const a = e.target.closest("a[data-mode]"); if (a) setMode(a.dataset.mode); });
 setMode("name");
+$("#customAsk").innerHTML = `<span>Want a different shape, font, design or another custom gift?</span><div class="rq-row">${contactBtns("Custom design idea", "Hi Zedem Bazaar,\n\nHere's my custom idea:\n\n")}</div>`;
 if (!byId["number-plate"]) document.querySelector(".modes").hidden = true;
 
 $("#plaqueForm").addEventListener("submit", e => {

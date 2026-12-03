@@ -21,7 +21,6 @@ var ZB = /*DATA*/{
   "products": [
     {"id":"truck","name":"Pakistani Truck","cat":"Truck art","price":4000,"size":"Truck-art panels with floral detailing and the Zedem Bazaar crest","art":"truck","tint":"red","badge":"Bestseller","photo":"img/truck-main.jpg","focus":"30% 82%","photos":["img/truck-street.jpg","img/truck-studio.jpg","img/truck-roof.jpg"]},
     {"id":"rickshaw","name":"Rickshaw","cat":"Truck art","price":4000,"size":"Colourful three-wheeler","art":"rickshaw","tint":"saf"},
-    {"id":"jingle-bus","name":"Karachi Jingle Bus","cat":"Truck art","price":4800,"size":"123 × 46 × 73 mm","art":"bus","tint":"blue"},
     {"id":"tonga","name":"Tonga (Horse Cart)","cat":"Truck art","price":4200,"size":"114 × 56 × 64 mm","art":"tonga","tint":"grn"},
     {"id":"faisal","name":"Faisal Masjid","cat":"Mosques","price":3000,"size":"Islamabad, Pakistan","art":"faisal","tint":"blue","badge":"Bestseller","photo":"img/faisal-masjid.jpg"},
     {"id":"sultan-ahmed","name":"Sultan Ahmed Mosque","cat":"Mosques","price":3000,"size":"The Blue Mosque, Istanbul","art":"mosque","tint":"blue","dome":"#8fb3ff","photo":"img/sultan-ahmed-main.jpg","photos":["img/sultan-ahmed-2.jpg","img/sultan-ahmed-1.jpg","img/sultan-ahmed-3.jpg"]},
@@ -30,8 +29,6 @@ var ZB = /*DATA*/{
     {"id":"nabawi","name":"Masjid an-Nabawi","cat":"Mosques","price":3000,"size":"Madinah, with the green dome","art":"mosque","tint":"grn","dome":"#1e8a4c"},
     {"id":"sheikh-zayed","name":"Sheikh Zayed Grand Mosque","cat":"Mosques","price":3000,"size":"Abu Dhabi, UAE","art":"mosque","tint":"grn","dome":"#ffffff","photo":"img/sheikh-zayed-main.jpg","photos":["img/sheikh-zayed-1.jpg","img/sheikh-zayed-2.jpg"]},
     {"id":"hagia-sophia","name":"Hagia Sophia","cat":"Mosques","price":3000,"size":"Istanbul, pairs with the Sultan Ahmed Mosque","art":"mosque","tint":"saf","dome":"#ffd27a"},
-    {"id":"wazir-khan","name":"Wazir Khan Mosque","cat":"Mosques","price":3000,"size":"Lahore, Pakistan","art":"mosque","tint":"red","dome":"#ffffff"},
-    {"id":"hassan-ii","name":"Hassan II Mosque","cat":"Mosques","price":3000,"size":"Casablanca, Morocco","art":"mosque","tint":"blue","dome":"#1e8a4c","minarets":1},
     {"id":"minar","name":"Minar-e-Pakistan","cat":"Landmarks","price":3500,"size":"Lahore, Pakistan","art":"minar","tint":"grn"},
     {"id":"clock-tower","name":"Makkah Clock Tower","cat":"Landmarks","price":4500,"size":"181 mm tall","art":"clock","tint":"saf"},
     {"id":"taj-mahal","name":"Taj Mahal","cat":"Landmarks","price":5000,"size":"Agra, India","art":"taj","tint":"red"},
@@ -66,8 +63,7 @@ var ZB = /*DATA*/{
     {"id":"tissue-box","name":"Truck-Art Tissue Box Cover","cat":"Home","price":3800,"size":"134 × 74 × 62 mm","art":"tissue","tint":"red"},
     {"id":"peacock","name":"Peacock Wall Hanging","cat":"Home","price":2800,"size":"112 × 95 mm","art":"peacock","tint":"grn"},
     {"id":"keychains","name":"Rosette Keychain","cat":"Gifts","price":900,"size":"Rosette or truck-front design","art":"keychain","tint":"blue"},
-    {"id":"name-plaque","name":"Custom Name Plaque","cat":"Gifts","price":2500,"size":"Your name in truck-art style","art":"plaque","tint":"blue","custom":true},
-    {"id":"number-plate","name":"Custom Number Plate","cat":"Gifts","price":2500,"size":"Your text on a plate styled for your country and province or state","art":"plate","tint":"saf","custom":true,"plate":true}
+    {"id":"name-plaque","name":"Custom Name Plaque","cat":"Gifts","price":2500,"size":"Your name in truck-art style","art":"plaque","tint":"blue","custom":true}
   ],
   "shop": {
     "currency": "cad",

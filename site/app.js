@@ -231,6 +231,7 @@ const setMode = m => {
 document.querySelector(".modes").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b) setMode(b.dataset.mode); });
 document.addEventListener("click", e => { const a = e.target.closest("a[data-mode]"); if (a) setMode(a.dataset.mode); });
 setMode("name");
+if (!byId["number-plate"]) document.querySelector(".modes").hidden = true;
 
 $("#plaqueForm").addEventListener("submit", e => {
   e.preventDefault(); perr.textContent = "";
@@ -267,7 +268,7 @@ const burst = SALE ? `<div class="burst"><svg viewBox="0 0 100 100" aria-hidden=
 $("#collage").innerHTML = (S.featured || []).filter(id => byId[id]).slice(0, 4).map(id => { const p = byId[id];
   return `<a class="pc" href="#shop" data-view="${esc(p.id)}"><div class="pic t-${p.tint}">${picture(p)}</div><div class="nm"><span>${esc(p.name)}</span><span>${SALE ? `<span class="price sale" style="font-size:17px">${money(now(p))}</span>` : money(p.price)}</span></div></a>`; }).join("") + burst;
 $("#collage").classList.toggle("four", $("#collage").querySelectorAll(".pc").length === 4);
-const tk = [SALE ? `${SALE.label}: ${SALE.percent}% off everything` : "Handcrafted heritage art", "Truck art", "Mosques", "Landmarks", "Mountains", "3D city maps", "Custom name plaques", "Custom number plates"];
+const tk = [SALE ? `${SALE.label}: ${SALE.percent}% off everything` : "Handcrafted heritage art", "Truck art", "Mosques", "Landmarks", "Mountains", "3D city maps", "Custom name plaques"];
 const tline = tk.map(x => `<span>${esc(x)}</span><i>✦</i>`).join("");
 $("#ticker").innerHTML = tline + tline + tline + tline;
 {

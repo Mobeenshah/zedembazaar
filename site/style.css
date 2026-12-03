@@ -329,7 +329,7 @@ button.pic:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .rq-row{display:flex;flex-wrap:wrap;gap:8px}
 .rq-btn{display:inline-flex;white-space:nowrap;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;transition:background .2s,color .2s}
 .rq-btn:hover{background:var(--ink);color:#fff}
-.rq-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.rq-btn svg{flex-shrink:0;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .ask{margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(28,29,51,.05);display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.45}
 @media(max-width:600px){.rq-in{padding:16px 14px}.rq h3{font-size:17px}.rq p{font-size:13px}.rq-btn{padding:8px 11px;font-size:13px}}
 @media(max-width:420px){.rq .rq-btn{padding:7px 10px;font-size:12.5px;gap:5px}.rq .rq-btn svg{width:15px;height:15px}}

@@ -194,7 +194,8 @@ var ZB = /*DATA*/{
     "featured": [
       "truck",
       "faisal",
-      "map-toronto"
+      "map-toronto",
+      "everest"
     ],
     "instagram": [
       {"photo": "img/truck-roof.jpg", "product": "truck", "alt": "Pakistani truck model on a rooftop wall with mountains behind"},

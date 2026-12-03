@@ -72,9 +72,11 @@ h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;font-weight:700;line-height:1.05
 .alt:hover{color:#fff;text-decoration:underline}
 .collage{position:relative;height:clamp(380px,44vw,520px)}
 .pc{position:absolute;width:52%;background:#fff;color:var(--ink);border-radius:24px;padding:10px 10px 14px;border:2.5px solid var(--ink);box-shadow:10px 12px 0 rgba(28,29,51,.55);text-decoration:none;transition:transform .45s var(--ease),z-index 0s;animation:drop .8s var(--ease) both}
-.pc:nth-child(1){left:0;top:12%;transform:rotate(-7deg);animation-delay:.1s;z-index:2}
+.pc:nth-child(1){left:0;top:6%;transform:rotate(-7deg);animation-delay:.1s;z-index:2}
 .pc:nth-child(2){left:48%;top:0;transform:rotate(5deg);animation-delay:.25s;z-index:3}
-.pc:nth-child(3){left:24%;top:46%;transform:rotate(-2deg);animation-delay:.4s;z-index:1}
+.pc:nth-child(3){left:2%;top:50%;transform:rotate(3deg);animation-delay:.4s;z-index:1}
+.pc:nth-child(4){left:50%;top:46%;transform:rotate(-4deg);animation-delay:.55s;z-index:4}
+.collage.four .pc{width:47%}
 .pc:hover{transform:rotate(0) scale(1.05);z-index:5}
 @keyframes drop{from{opacity:0;translate:0 30px}}
 .pc .pic{aspect-ratio:1/.78;border-radius:16px}
@@ -317,3 +319,6 @@ button.pic:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 @media(max-width:400px){.brand .word{height:36px}.brand .mk{height:38px}}
 @media(max-width:360px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+.collage.four{height:auto!important;aspect-ratio:1/1.02}
+.collage.four .burst{right:auto;bottom:auto;left:-4%;top:-4%}
+@media (max-width:640px){.collage.four .pc{width:48%;padding:7px 7px 10px}.collage.four .pc .nm{font-size:12.5px;padding:8px 3px 0}.collage.four .pc .nm .price{font-size:14px!important}.collage.four .burst{left:-10px;top:-3%}}

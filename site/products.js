@@ -49,7 +49,7 @@ var ZB = /*DATA*/{
     {"id":"everest","name":"Mount Everest","cat":"Mountains","price":4000,"size":"Nepal · 8,849 m","art":"mountain","tint":"red","badge":"New","peaks":"k2"},
     {"id":"fuji","name":"Mount Fuji","cat":"Mountains","price":4000,"size":"Japan","art":"mountain","tint":"blue","badge":"New","peaks":"fuji"},
     {"id":"matterhorn","name":"Matterhorn","cat":"Mountains","price":4000,"size":"Switzerland","art":"mountain","tint":"grn","badge":"New","peaks":"horn"},
-    {"id":"map-toronto","name":"Toronto 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with Lake Ontario","art":"map","tint":"red","badge":"New","water":"bottom"},
+    {"id":"map-toronto","name":"Toronto 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with Lake Ontario","art":"map","tint":"red","badge":"New","water":"bottom","photo":"img/toronto-map-1.jpg","focus":"50% 70%","photos":["img/toronto-map-1.jpg","img/toronto-map-2.jpg"]},
     {"id":"map-new-york","name":"New York 3D Map","cat":"City maps","price":5000,"size":"Framed relief map of Manhattan","art":"map","tint":"blue","badge":"New","water":"sides"},
     {"id":"map-london","name":"London 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with the Thames","art":"map","tint":"grn","badge":"New","water":"river"},
     {"id":"map-lahore","name":"Lahore 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with the Ravi","art":"map","tint":"saf","badge":"New","water":"riverv"},
@@ -197,7 +197,8 @@ var ZB = /*DATA*/{
       {"photo": "img/sultan-ahmed-2.jpg", "product": "sultan-ahmed", "alt": "Sultan Ahmed Mosque model on an Istanbul rooftop with Turkish tea"},
       {"photo": "img/faisal-masjid.jpg", "product": "faisal", "alt": "Faisal Masjid model with a cup of chai"},
       {"photo": "img/al-aqsa-2.jpg", "product": "al-aqsa", "alt": "Masjid Al-Aqsa model on a Jerusalem rooftop with tea and baklava"},
-      {"photo": "img/sheikh-zayed-1.jpg", "product": "sheikh-zayed", "alt": "Sheikh Zayed Grand Mosque model on an Abu Dhabi terrace with Arabic coffee"}
+      {"photo": "img/sheikh-zayed-1.jpg", "product": "sheikh-zayed", "alt": "Sheikh Zayed Grand Mosque model on an Abu Dhabi terrace with Arabic coffee"},
+      {"photo": "img/toronto-map-2.jpg", "product": "map-toronto", "alt": "Toronto 3D skyline map in a walnut frame with Lake Ontario"}
     ],
     "links": {
       "instagram": "https://instagram.com/zedembazaar",

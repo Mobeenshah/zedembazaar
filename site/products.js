@@ -62,7 +62,7 @@ var ZB = /*DATA*/{
     {"id":"lantern","name":"Heritage Lantern","cat":"Home","price":3200,"size":"Fits a 40 mm LED tea light","art":"lantern","tint":"saf"},
     {"id":"tissue-box","name":"Truck-Art Tissue Box Cover","cat":"Home","price":3800,"size":"134 × 74 × 62 mm","art":"tissue","tint":"red"},
     {"id":"peacock","name":"Peacock Wall Hanging","cat":"Home","price":2800,"size":"112 × 95 mm","art":"peacock","tint":"grn"},
-    {"id":"keychains","name":"Rosette Keychain","cat":"Gifts","price":900,"size":"Rosette or truck-front design","art":"keychain","tint":"blue"},
+    {"id":"keychains","name":"Rosette Keychain","cat":"Gifts","price":900,"size":"Rosette or truck-front design","art":"keychain","tint":"blue","photo":"img/keychain-1.jpg","focus":"50% 92%","photos":["img/keychain-1.jpg","img/keychain-2.jpg"]},
     {"id":"name-plaque","name":"Custom Name Plaque","cat":"Gifts","price":2500,"size":"Your name in truck-art style","art":"plaque","tint":"blue","custom":true}
   ],
   "shop": {

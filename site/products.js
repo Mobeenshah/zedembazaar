@@ -20,7 +20,7 @@
 var ZB = /*DATA*/{
   "products": [
     {"id":"truck","name":"Pakistani Truck","cat":"Truck art","price":4000,"size":"Truck-art panels with floral detailing and the Zedem Bazaar crest","art":"truck","tint":"red","badge":"Bestseller","photo":"img/truck-main.jpg","focus":"30% 82%","photos":["img/truck-street.jpg","img/truck-studio.jpg","img/truck-roof.jpg"]},
-    {"id":"rickshaw","name":"Rickshaw","cat":"Truck art","price":4000,"size":"Colourful three-wheeler","art":"rickshaw","tint":"saf"},
+    {"id":"rickshaw","name":"Rickshaw","cat":"Truck art","price":4000,"size":"Colourful three-wheeler","art":"rickshaw","tint":"saf","photo":"img/rickshaw-1.jpg","focus":"28% 75%","photos":["img/rickshaw-1.jpg","img/rickshaw-2.jpg","img/rickshaw-3.jpg","img/rickshaw-4.jpg"]},
     {"id":"tonga","name":"Tonga (Horse Cart)","cat":"Truck art","price":4200,"size":"114 × 56 × 64 mm","art":"tonga","tint":"grn","photo":"img/tonga-1.jpg","focus":"32% 85%","photos":["img/tonga-1.jpg","img/tonga-2.jpg"]},
     {"id":"faisal","name":"Faisal Masjid","cat":"Mosques","price":3000,"size":"Islamabad, Pakistan","art":"faisal","tint":"blue","badge":"Bestseller","photo":"img/faisal-masjid.jpg"},
     {"id":"sultan-ahmed","name":"Sultan Ahmed Mosque","cat":"Mosques","price":3000,"size":"The Blue Mosque, Istanbul","art":"mosque","tint":"blue","dome":"#8fb3ff","photo":"img/sultan-ahmed-main.jpg","photos":["img/sultan-ahmed-2.jpg","img/sultan-ahmed-1.jpg","img/sultan-ahmed-3.jpg"]},

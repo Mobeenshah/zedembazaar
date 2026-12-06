@@ -290,12 +290,16 @@ if (RV.length) {
 }
 
 /* ---------- hero: sale, collage, ticker, instagram ---------- */
-if (SALE) { $("#salePct").textContent = `${SALE.percent}% OFF`; $("#saleLabel").textContent = SALE.label; } else $("#salePill").hidden = true;
-const burst = SALE ? `<div class="burst"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="${R}" stroke="${K}" stroke-width="3" d="${Array.from({length: 32}, (_, i) => { const r = i % 2 ? 40 : 48, a = i * Math.PI / 16; return (i ? "L" : "M") + (50 + r * Math.cos(a)).toFixed(1) + " " + (50 + r * Math.sin(a)).toFixed(1); }).join("") + "Z"}"/></svg><span><b>${SALE.percent}%</b>OFF</span></div>` : "";
+const LAUNCH = !SALE && S.sale && S.sale.on && S.sale.label ? S.sale : null;
+if (SALE) { $("#salePct").textContent = `${SALE.percent}% OFF`; $("#saleLabel").textContent = SALE.label; }
+else if (LAUNCH) { $("#salePct").textContent = LAUNCH.label.toUpperCase(); $("#saleLabel").textContent = "New lower prices"; }
+else $("#salePill").hidden = true;
+const burstText = SALE ? `<b>${SALE.percent}%</b>OFF` : LAUNCH ? `<b class="sm">${esc(LAUNCH.label.split(" ")[0])}</b>${esc(LAUNCH.label.split(" ").slice(1).join(" "))}` : "";
+const burst = burstText ? `<div class="burst"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="${R}" stroke="${K}" stroke-width="3" d="${Array.from({length: 32}, (_, i) => { const r = i % 2 ? 40 : 48, a = i * Math.PI / 16; return (i ? "L" : "M") + (50 + r * Math.cos(a)).toFixed(1) + " " + (50 + r * Math.sin(a)).toFixed(1); }).join("") + "Z"}"/></svg><span>${burstText}</span></div>` : "";
 $("#collage").innerHTML = (S.featured || []).filter(id => byId[id]).slice(0, 4).map(id => { const p = byId[id];
   return `<a class="pc" href="#shop" data-view="${esc(p.id)}"><div class="pic t-${p.tint}">${picture(p)}</div><div class="nm"><span>${esc(p.name)}</span><span>${SALE ? `<span class="price sale" style="font-size:17px">${money(now(p))}</span>` : money(p.price)}</span></div></a>`; }).join("") + burst;
 $("#collage").classList.toggle("four", $("#collage").querySelectorAll(".pc").length === 4);
-const tk = [SALE ? `${SALE.label}: ${SALE.percent}% off everything` : "Handcrafted heritage art", "Truck art", "Mosques", "Landmarks", "Mountains", "3D city maps", "Custom name plaques"];
+const tk = [SALE ? `${SALE.label}: ${SALE.percent}% off everything` : LAUNCH ? `${LAUNCH.label}: new lower prices` : "Handcrafted heritage art", "Truck art", "Mosques", "Landmarks", "Mountains", "3D city maps", "Custom name plaques"];
 const tline = tk.map(x => `<span>${esc(x)}</span><i>✦</i>`).join("");
 $("#ticker").innerHTML = tline + tline + tline + tline;
 {

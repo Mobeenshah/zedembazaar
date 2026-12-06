@@ -77,14 +77,16 @@ const ASK = {
   "Mosques": ["Want another mosque?", "Your local masjid or a famous one we don't have yet: send us its name or a photo."],
   "Landmarks": ["Want another landmark?", "A monument, tower or building that means something to you: tell us which one."],
   "Mountains": ["Want a different mountain?", "Any peak in the world, framed with its name: tell us the mountain you climbed or love."],
-  "City maps": ["Want your own city?", "Any city, town or neighbourhood in 3D: tell us where, and what you'd like engraved on the frame."],
+  "City maps": ["Your city, in 3D", "Any city, town or neighbourhood, framed like our Toronto map. Send us the city and the area you'd like (a neighbourhood, landmark or address) by email or Instagram DM, and we'll get back to you with a preview and price."],
   "Home": ["Want something else for your home?", "A different colour, size or a new piece: tell us what you're imagining."],
   "Gifts": ["Looking for a special gift?", "Birthdays, weddings, Eid or a thank-you: tell us who it's for and we'll suggest or design something."]
 };
 const requestCard = () => {
   const [h, t] = q ? [`Can't find “${q}”?`, "We can probably make it. Tell us what you're looking for."] : (ASK[cat] || ASK.All);
   const subject = `Custom request${cat !== "All" ? `: ${cat}` : ""}`;
-  const body = `Hi Zedem Bazaar,\n\nI'd like to request${q ? ` "${q}"` : ""}: \n\n(Size, colour, text or anything else you'd like:)\n`;
+  const body = cat === "City maps" && !q
+    ? "Hi Zedem Bazaar,\n\nI'd like a custom 3D city map.\n\nCity:\nArea (neighbourhood, landmark or address):\nText on the frame:\n"
+    : `Hi Zedem Bazaar,\n\nI'd like to request${q ? ` "${q}"` : ""}: \n\n(Size, colour, text or anything else you'd like:)\n`;
   return `<article class="card rq"><div class="rq-in"><span class="rq-ic" aria-hidden="true">✦</span><h3>${esc(h)}</h3><p>${esc(t)}</p><div class="rq-row">${contactBtns(subject, body)}</div></div></article>`;
 };
 const render = () => {
@@ -179,7 +181,9 @@ const openPV = id => {
   pv.classList.toggle("multi", ph.length > 1);
   $("#pvCat").textContent = p.cat; $("#pvName").textContent = p.name; $("#pvSize").textContent = p.size;
   $("#pvPrice").innerHTML = priceHTML(p);
-  $("#pvAsk").innerHTML = `<span>Want it changed? A different size, colour or your own text:</span><div class="rq-row">${contactBtns(`About the ${p.name}`, `Hi Zedem Bazaar,\n\nI'm interested in the ${p.name}. I'd like:\n\n`)}</div>`;
+  $("#pvAsk").innerHTML = p.cat === "City maps"
+    ? `<span>Want your own city instead? Send us the city and area, and we'll get back to you with a preview and price.</span><div class="rq-row">${contactBtns("Custom 3D city map", "Hi Zedem Bazaar,\n\nI'd like a custom 3D city map.\n\nCity:\nArea (neighbourhood, landmark or address):\nText on the frame:\n")}</div>`
+    : `<span>Want it changed? A different size, colour or your own text:</span><div class="rq-row">${contactBtns(`About the ${p.name}`, `Hi Zedem Bazaar,\n\nI'm interested in the ${p.name}. I'd like:\n\n`)}</div>`;
   $("#pvAdd").textContent = p.plate ? "Design your plate" : p.custom ? "Personalise your plaque" : "Add to cart";
   if (pv.showModal) pv.showModal(); else pv.setAttribute("open", "");
   pvShow(0, false);

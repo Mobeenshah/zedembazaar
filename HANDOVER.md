@@ -55,15 +55,15 @@ The header comment documents every field. The main ones:
 
 **Adding photos:** save them to `site/img/<id>.jpg`, resized to 1200px wide at quality 84. Then add `"photo"`, `"photos"`, and usually `"focus":"50% 72%"`. Check with Playwright on desktop (1300px) and phone (390px) before pushing.
 
-## 4. Catalogue (45 pieces; 📷 = real photo)
-- **Truck art:** Pakistani Truck $40 📷, Rickshaw $40, Tonga $42
-- **Mosques ($30):** Faisal 📷, Sultan Ahmed (Blue) 📷, Al-Aqsa 📷, Sheikh Zayed 📷, Badshahi, Masjid an-Nabawi, Hagia Sophia
-- **Landmarks ($35–50):** Minar-e-Pakistan, Makkah Clock Tower, Taj Mahal, CN Tower, Eiffel, Big Ben, Statue of Liberty, Burj Khalifa, Colosseum, Pyramids, Pisa (no photos yet)
-- **Mountains ($40, all 📷):** K2, Nanga Parbat, Rakaposhi, Everest, Fuji, Matterhorn, Kilimanjaro, Denali, Mont Blanc, Aconcagua
-- **City maps ($50):** Toronto 📷, New York, London, Lahore, Karachi, Islamabad, Istanbul, Dubai, Paris
-- **Home:** Lantern $32, Tissue Box $38, Peacock $28
-- **Gifts:** Rosette Keychain $9, Custom Name Plaque $25 (built in the plaque builder)
-- **Removed at the owner's request:** Karachi Jingle Bus, Wazir Khan, Hassan II, Custom Number Plate.
+## 4. Catalogue (36 pieces, all with real photos except the Name Plaque builder)
+- Owner rule: **only list pieces that have real photos.** Pieces without photos were removed (Dec 6).
+- Truck art: Pakistani Truck $40, Rickshaw $40, Tonga $42
+- Mosques ($30): Faisal, Sultan Ahmed (Blue), Al-Aqsa, Sheikh Zayed, Badshahi
+- Landmarks: Minar-e-Pakistan, Makkah Clock Tower, Taj Mahal, CN Tower, Eiffel, Big Ben, Statue of Liberty, Empire State ($40, new), Burj Khalifa, Colosseum, Pyramids, Pisa. Lifestyle photo first, grey studio cut-out (`img/landmark-*.jpg`) second.
+- Mountains ($40): K2, Nanga Parbat, Rakaposhi, Everest, Fuji, Matterhorn, Kilimanjaro, Denali, Mont Blanc, Aconcagua
+- City maps: Toronto $50 only. Other cities are custom requests: the "Your city, in 3D" card and the map product viewer ask customers to email or DM the city and area (prefilled email with City / Area / Frame text).
+- Home: Lantern $32, Tissue Box $38, Peacock $28 (listed size 112 × 95 mm may be wrong; ask owner)
+- Gifts: Rosette Keychain $9, Custom Name Plaque $25
 - Sample prices still unconfirmed: Rickshaw, Tonga, Lantern, Tissue Box, Peacock, Keychain, Name Plaque.
 
 ## 5. Site features

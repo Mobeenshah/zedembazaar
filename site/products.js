@@ -60,9 +60,9 @@ var ZB = /*DATA*/{
     {"id":"map-istanbul","name":"Istanbul 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with the Bosphorus","art":"map","tint":"red","badge":"New","water":"riverv"},
     {"id":"map-dubai","name":"Dubai 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with the coastline","art":"map","tint":"saf","badge":"New","water":"left"},
     {"id":"map-paris","name":"Paris 3D Map","cat":"City maps","price":5000,"size":"Framed relief map with the Seine","art":"map","tint":"blue","badge":"New","water":"river"},
-    {"id":"lantern","name":"Heritage Lantern","cat":"Home","price":3200,"size":"Fits a 40 mm LED tea light","art":"lantern","tint":"saf"},
-    {"id":"tissue-box","name":"Truck-Art Tissue Box Cover","cat":"Home","price":3800,"size":"134 × 74 × 62 mm","art":"tissue","tint":"red"},
-    {"id":"peacock","name":"Peacock Wall Hanging","cat":"Home","price":2800,"size":"112 × 95 mm","art":"peacock","tint":"grn"},
+    {"id":"lantern","name":"Heritage Lantern","cat":"Home","price":3200,"size":"Fits a 40 mm LED tea light","art":"lantern","tint":"saf","photo":"img/lantern.jpg","focus":"50% 60%","photos":["img/lantern.jpg"]},
+    {"id":"tissue-box","name":"Truck-Art Tissue Box Cover","cat":"Home","price":3800,"size":"134 × 74 × 62 mm","art":"tissue","tint":"red","photo":"img/tissue-box.jpg","focus":"50% 70%","photos":["img/tissue-box.jpg"]},
+    {"id":"peacock","name":"Peacock Wall Hanging","cat":"Home","price":2800,"size":"112 × 95 mm","art":"peacock","tint":"grn","photo":"img/peacock.jpg","focus":"50% 45%","photos":["img/peacock.jpg"]},
     {"id":"keychains","name":"Rosette Keychain","cat":"Gifts","price":900,"size":"Rosette or truck-front design","art":"keychain","tint":"blue","photo":"img/keychain-1.jpg","focus":"50% 92%","photos":["img/keychain-1.jpg","img/keychain-2.jpg","img/keychain-3.jpg"]},
     {"id":"name-plaque","name":"Custom Name Plaque","cat":"Gifts","price":2500,"size":"Your name in truck-art style","art":"plaque","tint":"blue","custom":true}
   ],

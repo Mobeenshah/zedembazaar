@@ -1,0 +1,169 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1d33;--cream:#fdf2da;--paper:#fffaf0;--blue:#1f4fa3;--red:#dc3a1f;--saf:#f2a900;--grn:#1f8a4c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+.ad{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 0 40px;background:var(--cream)}
+.bunting{position:absolute;left:0;right:0;top:0;height:34px;z-index:5;background:
+ conic-gradient(from 135deg at 50% 0,var(--c) 0 90deg,transparent 0) 0 0/40px 34px;}
+.bunting{display:flex}
+.bunting i{flex:1;height:34px;clip-path:polygon(0 0,100% 0,50% 100%)}
+.bunting i:nth-child(4n+1){background:var(--red)}.bunting i:nth-child(4n+2){background:var(--saf)}
+.bunting i:nth-child(4n+3){background:var(--blue)}.bunting i:nth-child(4n){background:var(--grn)}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,19,40,.55) 0%,rgba(18,19,40,0) 22%,rgba(18,19,40,0) 46%,rgba(18,19,40,.88) 78%,rgba(18,19,40,.96) 100%)}
+.logo{position:absolute;top:66px;left:60px;z-index:4;background:var(--paper);border-radius:22px;padding:16px 26px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.logo img{height:74px;display:block}
+.burst{position:absolute;z-index:4;width:230px;height:230px;display:grid;place-items:center;text-align:center;color:#fff}
+.burst svg{position:absolute;inset:0}
+.burst span{position:relative;font:700 30px/1 "Zilla Slab",serif;transform:rotate(-8deg)}
+.burst b{display:block;font-size:72px;line-height:.95}
+.copy{position:absolute;left:60px;right:60px;bottom:64px;z-index:4;color:#fff}
+.kick{display:inline-block;font:700 22px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--saf);margin-bottom:22px}
+h1{font:700 104px/.98 "Zilla Slab",serif;letter-spacing:-.01em;margin-bottom:24px}
+.sub{font:500 33px/1.35 Inter;color:rgba(255,255,255,.88);max-width:900px;margin-bottom:38px}
+.row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.price{background:#fff;color:var(--ink);border-radius:20px;padding:16px 26px;display:flex;align-items:baseline;gap:14px}
+.price b{font:700 54px/1 "Zilla Slab",serif;color:var(--red)}
+.price s{font:600 28px/1 Inter;color:#888}
+.cta{background:var(--red);color:#fff;border-radius:20px;padding:26px 34px;font:700 34px/1 Inter;box-shadow:0 8px 0 #9c2410}
+.url{margin-top:26px;font:600 26px/1 Inter;color:rgba(255,255,255,.75);letter-spacing:.02em}
+.tagrow{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.tag{border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:10px 20px;font:600 24px/1 Inter;color:#fff}
+/* ad 3 */
+.strip{position:absolute;left:60px;right:60px;z-index:4;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.strip div{border-radius:22px;overflow:hidden;border:5px solid #fff;aspect-ratio:1;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.strip p{display:none}
+/* ad 5 collage */
+.ad5{background:var(--ink)}
+.ad5 .head{position:absolute;top:70px;left:60px;right:60px;color:#fff;z-index:3}
+.ad5 .head .logo{position:static;display:inline-block;margin-bottom:34px}
+.ad5 h1{font-size:92px;margin-bottom:12px}
+.ad5 h1 em{font-style:normal;color:var(--saf)}
+.grid{position:absolute;left:60px;right:60px;top:430px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cell{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1;background:#333}
+.cell img{width:100%;height:100%;object-fit:cover;display:block}
+.cell span{position:absolute;left:12px;bottom:12px;background:rgba(255,250,240,.95);color:var(--ink);font:700 21px/1 Inter;padding:9px 14px;border-radius:999px}
+.ad5 .foot{position:absolute;left:60px;right:60px;bottom:52px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ad5 .foot .url{margin:0;font-size:28px;color:#fff}
+.ad5 .burst{top:70px;right:50px}
+
+.split .media{position:absolute;left:0;right:0;top:0;height:790px;overflow:hidden}
+.split .media>img{width:100%;height:100%;object-fit:cover;display:block}
+.split .media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,19,40,.35),rgba(18,19,40,0) 25%)}
+.split .panel{position:absolute;left:0;right:0;top:790px;bottom:0;background:var(--ink);border-top:10px solid var(--saf)}
+.split .copy{bottom:56px}
+.split h1{font-size:84px;margin-bottom:18px}
+.split .sub{font-size:30px;margin-bottom:30px}
+.split .kick{margin-bottom:16px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:391px 391px;gap:8px;height:100%;background:var(--ink)}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+.ad5 .head{top:66px}.ad5 h1{font-size:80px}
+.grid{top:392px}.cell{aspect-ratio:1/.68}
+
+.burst{width:300px;height:300px}
+.burst span{font-size:52px;letter-spacing:.04em}
+.burst b{font-size:62px;letter-spacing:.02em}
+.ribbon{position:absolute;left:0;right:0;z-index:6;background:var(--red);color:#fff;text-align:center;font:700 60px/1 "Zilla Slab",serif;letter-spacing:.06em;padding:20px 0 22px;border-top:6px solid var(--saf);border-bottom:6px solid var(--saf);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ribbon small{font:700 30px/1 Inter;letter-spacing:.08em;opacity:.95;margin-left:18px;vertical-align:middle}
+.split .panel{top:790px}
+.split .copy{bottom:48px}
+.ad5 .burst{top:60px;right:40px;width:270px;height:270px}
+</style></head><body>
+
+<!-- 1: Truck -->
+<section class="ad split" id="a1">
+ <div class="media"><img src="/home/user/zedembazaar/site/img/truck-street.jpg" style="object-position:30% 80%"></div><div class="panel"></div>
+ <div class="ribbon" style="top:700px">LAUNCH SALE <small>· NEW LOWER PRICES</small></div>
+ <div class="bunting">BUNT</div>
+ <div class="logo"><img src="/home/user/zedembazaar/site/img/logo-word.png"></div>
+ <div class="burst" style="top:52px;right:46px">BURST</div>
+ <div class="copy">
+  <span class="kick">Pakistani truck art · 3D printed</span>
+  <h1>A piece of home,<br>on your shelf.</h1>
+  <p class="sub">Hand-finished truck art with floral detailing. Made in Ontario, shipped across Canada &amp; the US.</p>
+  <div class="row"><div class="price"><b>$19.99</b></div><div class="cta">Shop now →</div></div>
+  <p class="url">shop.zedembazaar.workers.dev</p>
+ </div>
+</section>
+
+<!-- 2: Plaque -->
+<section class="ad split" id="a2">
+ <div class="media"><img src="/home/user/zedembazaar/site/img/plaque-1.jpg" style="object-position:50% 55%"></div><div class="panel"></div>
+ <div class="ribbon" style="top:700px">LAUNCH SALE <small>· NEW LOWER PRICES</small></div>
+ <div class="bunting">BUNT</div>
+ <div class="logo"><img src="/home/user/zedembazaar/site/img/logo-word.png"></div>
+ <div class="burst" style="top:52px;right:46px">BURST</div>
+ <div class="copy">
+  <span class="kick">Custom name plaques</span>
+  <h1>Your name.<br>Truck-art style.</h1>
+  <p class="sub">A bold, colourful, one-of-a-kind gift for birthdays, weddings, Eid or a new home.</p>
+  <div class="row"><div class="price"><b>$24.99</b></div><div class="cta">Design yours →</div></div>
+  <p class="url">shop.zedembazaar.workers.dev</p>
+ </div>
+</section>
+
+<!-- 3: Mosques -->
+<section class="ad split" id="a3">
+ <div class="media"><div class="mosaic"><img src="/home/user/zedembazaar/site/img/sultan-ahmed-main.jpg"><img src="/home/user/zedembazaar/site/img/al-aqsa-main.jpg"><img src="/home/user/zedembazaar/site/img/badshahi-life.jpg" style="object-position:47% 100%"><img src="/home/user/zedembazaar/site/img/sheikh-zayed-main.jpg" style="object-position:50% 100%"></div></div><div class="panel"></div>
+ <div class="ribbon" style="top:700px">LAUNCH SALE <small>· NEW LOWER PRICES</small></div>
+ <div class="bunting">BUNT</div>
+ <div class="logo"><img src="/home/user/zedembazaar/site/img/logo-word.png"></div>
+ <div class="burst" style="top:52px;right:46px">BURST</div>
+ <div class="copy">
+  <span class="kick">Masjid models · 3D printed</span>
+  <h1>Bring the masjid<br>home.</h1>
+  <p class="sub">Sultan Ahmed, Al-Aqsa, Badshahi, Sheikh Zayed &amp; Faisal Masjid. A gift for Eid &amp; Ramadan.</p>
+  <div class="row"><div class="price"><b>$19.99</b></div><div class="cta">Shop mosques →</div></div>
+  <p class="url">shop.zedembazaar.workers.dev</p>
+ </div>
+</section>
+
+<!-- 4: Toronto map -->
+<section class="ad split" id="a4">
+ <div class="media"><img src="/home/user/zedembazaar/site/img/toronto-map-1.jpg" style="object-position:50% 75%"></div><div class="panel"></div>
+ <div class="ribbon" style="top:700px">LAUNCH SALE <small>· NEW LOWER PRICES</small></div>
+ <div class="bunting">BUNT</div>
+ <div class="logo"><img src="/home/user/zedembazaar/site/img/logo-word.png"></div>
+ <div class="burst" style="top:52px;right:46px">BURST</div>
+ <div class="copy">
+  <span class="kick">Framed 3D city map</span>
+  <h1>Toronto,<br>in 3D.</h1>
+  <p class="sub">The skyline and Lake Ontario in a walnut frame. Want your own city? Just ask us.</p>
+  <div class="row"><div class="price"><b>$34.99</b></div><div class="cta">Shop now →</div></div>
+  <p class="url">shop.zedembazaar.workers.dev</p>
+ </div>
+</section>
+
+<!-- 5: Collection -->
+<section class="ad ad5" id="a5">
+ <div class="bunting">BUNT</div>
+ <div class="burst">BURST</div>
+ <div class="head">
+  <div class="logo"><img src="/home/user/zedembazaar/site/img/logo-word.png"></div>
+  <h1>Heritage art,<br><em>3D printed.</em></h1>
+ </div>
+ <div class="grid">
+  <div class="cell"><img src="/home/user/zedembazaar/site/img/truck-main.jpg" style="object-position:30% 82%"><span>Truck art</span></div>
+  <div class="cell"><img src="/home/user/zedembazaar/site/img/sultan-ahmed-main.jpg"><span>Mosques</span></div>
+  <div class="cell"><img src="/home/user/zedembazaar/site/img/plaque-1.jpg"><span>Name plaques</span></div>
+  <div class="cell"><img src="/home/user/zedembazaar/site/img/taj-mahal-life.jpg" style="object-position:52% 75%"><span>Landmarks</span></div>
+  <div class="cell"><img src="/home/user/zedembazaar/site/img/everest.jpg" style="object-position:50% 72%"><span>Mountains</span></div>
+  <div class="cell"><img src="/home/user/zedembazaar/site/img/toronto-map-1.jpg" style="object-position:50% 70%"><span>City maps</span></div>
+  <div class="cell"><img src="/home/user/zedembazaar/site/img/rickshaw-1.jpg" style="object-position:28% 75%"><span>Rickshaw</span></div>
+  <div class="cell"><img src="/home/user/zedembazaar/site/img/lantern.jpg"><span>Home decor</span></div>
+  <div class="cell"><img src="/home/user/zedembazaar/site/img/tonga-1.jpg" style="object-position:32% 85%"><span>Tonga</span></div>
+ </div>
+ <div class="ribbon" style="top:auto;bottom:150px;font-size:52px;padding:16px 0 18px">LAUNCH SALE <small>· PRICES FROM $8.99</small></div>
+ <div class="foot"><div><p class="url">shop.zedembazaar.workers.dev</p><p class="url" style="margin-top:12px;font-size:24px;color:rgba(255,255,255,.65)">Made in Ontario · Ships across Canada &amp; the US</p></div><div class="cta">Shop the sale →</div></div>
+</section>
+
+<script>
+document.querySelectorAll('.bunting').forEach(b=>b.innerHTML='<i></i>'.repeat(28));
+const pts=Array.from({length:32},(_,i)=>{const r=i%2?40:48,a=i*Math.PI/16;return (i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(50+r*Math.sin(a)).toFixed(1)}).join('')+'Z';
+document.querySelectorAll('.burst').forEach(b=>b.innerHTML=`<svg viewBox="0 0 100 100"><path fill="#dc3a1f" stroke="#1c1d33" stroke-width="2.5" d="${pts}"/></svg><span><b>LAUNCH</b>SALE</span>`);
+</script>
+</body></html>

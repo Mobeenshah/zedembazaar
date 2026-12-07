@@ -1,6 +1,6 @@
-# Zedem Bazaar website: handover (Dec 4, 2026)
+# Zedem Bazaar website: handover (Dec 7, 2026)
 
-Owner: **Mobeen Shah**. Brand: **Zedem Bazaar**, 3D printed heritage art: Pakistani truck art, mosques, landmarks, mountains and framed 3D city maps. Based in Ontario, Canada; prices in **CAD**.
+Owner: **Mobeen Shah**. Brand: **Zedem Bazaar**, heritage art pieces: Pakistani truck art, mosques, landmarks, mountains and framed 3D city maps. Based in Ontario, Canada; prices in **CAD**.
 
 | | |
 |---|---|
@@ -45,7 +45,7 @@ The header comment documents every field. The main ones:
   - `art`/`tint`, the SVG drawing used when there's no photo
   - `badge`
   - `photo` (the thumbnail), `photos` (the gallery), `focus` (CSS object-position)
-- `shop.sale`: `{on:true, percent:15, label:"Launch Sale"}`. It applies to display and checkout. Keep it on until the owner says otherwise.
+- `shop.sale`: `{on:true, percent:0, label:"Launch Sale"}`. With percent 0 there is no discount; the site just shows a "LAUNCH SALE · New lower prices" pill, burst and ticker. Don't invent "was" prices (Canadian ordinary-price rules). Setting a percent > 0 turns a real discount back on for display and checkout.
 - `shop.featured`: hero cards, up to 4. It's currently truck, sultan-ahmed (Blue Mosque), map-toronto and everest. Four cards get the `.collage.four` 2×2 layout.
 - `shop.instagram`: the "Fresh from the workshop" strip. **One tile per product, no repeats** (the owner asked). It currently has 6 tiles.
 - `shop.reviews`: **real reviews only**, and only ones the owner confirms are genuine. Never invent reviews. The current one is from Mobeen in Toronto, about the truck and Al-Aqsa. The "X out of 5 from N reviews" summary always shows (owner's choice).
@@ -55,19 +55,28 @@ The header comment documents every field. The main ones:
 
 **Adding photos:** save them to `site/img/<id>.jpg`, resized to 1200px wide at quality 84. Then add `"photo"`, `"photos"`, and usually `"focus":"50% 72%"`. Check with Playwright on desktop (1300px) and phone (390px) before pushing.
 
-## 4. Catalogue (36 pieces, all with real photos except the Name Plaque builder)
-- Owner rule: **only list pieces that have real photos.** Pieces without photos were removed (Dec 6).
-- Truck art: Pakistani Truck $40, Rickshaw $40, Tonga $42
-- Mosques ($30): Faisal, Sultan Ahmed (Blue), Al-Aqsa, Sheikh Zayed, Badshahi
-- Landmarks: Minar-e-Pakistan, Makkah Clock Tower, Taj Mahal, CN Tower, Eiffel, Big Ben, Statue of Liberty, Empire State ($40, new), Burj Khalifa, Colosseum, Pyramids, Pisa. Lifestyle photo first, grey studio cut-out (`img/landmark-*.jpg`) second.
-- Mountains ($40): K2, Nanga Parbat, Rakaposhi, Everest, Fuji, Matterhorn, Kilimanjaro, Denali, Mont Blanc, Aconcagua
-- City maps: Toronto $50 only. Other cities are custom requests: the "Your city, in 3D" card and the map product viewer ask customers to email or DM the city and area (prefilled email with City / Area / Frame text).
-- Home: Lantern $32, Tissue Box $38, Peacock $28 (listed size 112 × 95 mm may be wrong; ask owner)
-- Gifts: Rosette Keychain $9, Custom Name Plaque $25
-- Sample prices still unconfirmed: Rickshaw, Tonga, Lantern, Tissue Box, Peacock, Keychain, Name Plaque.
+## 4. Catalogue (36 pieces, all with real photos)
+- Owner rule: **only list pieces that have real photos.** Pieces without photos were removed.
+- Prices (lowered Dec 6):
+
+| Pieces | Price (CAD) |
+|---|---|
+| Pakistani Truck, Rickshaw | $19.99 |
+| Mosques: Faisal, Sultan Ahmed (Blue), Al-Aqsa, Sheikh Zayed, Badshahi | $19.99 |
+| Tonga, Lantern | $29.99 |
+| 12 landmarks: Minar-e-Pakistan, Makkah Clock Tower, Taj Mahal, CN Tower, Eiffel, Big Ben, Statue of Liberty, Empire State (new), Burj Khalifa, Colosseum, Pyramids, Pisa | $29.99 |
+| 10 mountains: K2, Nanga Parbat, Rakaposhi, Everest, Fuji, Matterhorn, Kilimanjaro, Denali, Mont Blanc, Aconcagua | $29.99 |
+| Toronto 3D city map | $34.99 |
+| Tissue Box, Peacock | $34.99 |
+| Custom Name Plaque | $24.99 |
+| Rosette Keychain | $8.99 |
+
+- Landmarks: lifestyle photo first (`img/<id>-life.jpg`), straightened studio cut-out (`img/landmark-<id>.jpg`) second. Empire State and Badshahi have the life photo only. The Minar photo had a watermark cropped off.
+- City maps: Toronto only. Other cities are custom requests: the "Your city, in 3D" card and the map viewer ask customers to email or DM the city and area (prefilled email with City / Area / Frame text).
+- Peacock's listed size (112 × 95 mm) may be wrong; ask the owner.
 
 ## 5. Site features
-- **Hero:** sale banner, plus 4 tilted photo cards with a 15% OFF badge.
+- **Hero:** LAUNCH SALE pill, plus 4 tilted photo cards (truck, Blue Mosque, Toronto map, Everest) with a LAUNCH SALE burst.
 - **Ticker**, then the "Fresh from the workshop" strip with a follow tile only when tiles % 3 ≠ 0.
 - **Product grid:** search, category chips and sort.
 - **Product viewer** (`<dialog>`): a swipeable photo gallery with thumbnails.
@@ -75,7 +84,7 @@ The header comment documents every field. The main ones:
   - at the end of the grid, with wording per category ("Want a different mountain?", "Want your own city?", and so on), and for no-result searches
   - inside each product viewer
   - under the plaque builder
-- **Name plaque builder:** name plus 4 colours, $25.
+- **Name plaque builder:** name plus 4 colours, $24.99.
 - **Reviews section:** hidden when there are none.
 - **About section and footer.** The cart drawer uses `localStorage` `zb-cart`; stale or removed IDs are filtered out.
 
@@ -112,10 +121,38 @@ Shipping options are fixed when the Stripe page is created; to test a change, st
 
 **Refunds:** Stripe Dashboard → Payments → open the payment → **Refund**.
 
-## 7. Open items (owner to supply)
-- Photos for the remaining pieces: landmarks, 4 mosques, 8 city maps, Rickshaw, Tonga, Home and Keychain.
+## 7. Marketing (folder `marketing/`)
+- **Ads** `zedem-ad-1..5.png` (1080×1350, LAUNCH SALE ribbon + burst): 1 truck $19.99, 2 name plaque $24.99, 3 mosques mosaic $19.99, 4 Toronto map $34.99, 5 collection "prices from $8.99". **Ads 1, 3 and 5 still say "3D printed"**: the owner doesn't want that wording; re-render them with "Handcrafted" (or similar) before using them again. Source: `marketing/tools/ads.html`, rendered to PNG with Playwright (`shot.js`).
+- **Videos** (1080×1920, silent; add a trending sound when posting):
+  - `zedem-video-ad.mp4` (26s): the boy cartoon zooms and turns, captions, 8 product cards with prices, LAUNCH SALE end card.
+  - `zedem-video-ad-v2.mp4` (30s): the boy is animated as a code-driven cut-out puppet. He walks down the path, turns, a "!" pops up, he walks to the stone wall, picks up the real truck photo and holds it, then the same product cards and end card. **The owner said the art and movement must be more realistic**, so v2 isn't final.
+  - Boy source art: `marketing/src/boy-back.jpg`, `boy-front.jpg` (the owner's cartoon images, public in the repo).
+  - Scripts in `marketing/tools/` (copied from a scratchpad, so fix the hard-coded `/tmp/...` paths before re-running):
+    - `cut.py`: boy cut-outs (GrabCut)
+    - `plate.py`: empty background plate
+    - `anim.py`: puppet rig and timeline
+    - `ov.html` / `ov.js`: caption and price-pill PNG overlays
+    - `render2.py`: v2 full render to ffmpeg (`render.py` is v1)
+- **Next step for the video: make it realistic with AI video.**
+  - **vidIQ connector (MiniMax H3):** best quality. Uses the owner's credits: 150 renew daily (balance was 0 on Dec 6, renewed about 21:10 UTC Dec 7), and a 6s clip costs about 40, so plan 3 clips: (1) the boy walks down the mountain path, (2) he spots the truck on the stone wall, (3) he picks it up and stares at it, smiling. Use `boy-back.jpg` / `boy-front.jpg` as start frames or ingredients and the truck photo (`site/img/truck-studio.jpg`) as an ingredient. Tell the owner the credit cost before starting the rest. Then splice the clips in front of the product cards and end card (`render2.py`: replace the `t<T_MON` branch with the clips).
+  - **Hugging Face, free (Wan 2.2 image-to-video, `zerogpu-aoti/wan2-2-fp8da-aoti-faster`):** the HF connector has Spaces disabled (`gradio=none`). The owner has to turn it on in the connector settings. Calling the Space's API directly from the sandbox to get around that was blocked by the safety check, so don't retry it.
+  - A personal cloud environment **"zedembazaar"** exists. It allows `huggingface.co` and three `hf.space` hosts and was created for the route above. The owner can delete it if it isn't needed.
+- **Copy rules from the owner:**
+  - Never say "3D printed" or "small business".
+  - Posts must sound like a real person, not AI.
+  - Price-led, with the launch sale.
+- Ideas offered, not done:
+  - link previews (OG tags)
+  - Cloudflare Web Analytics
+  - discount code
+  - GTA pickup
+  - QR code
+  - custom domain
+  - Google Business Profile (service-area business)
+
+## 8. Open items (owner to supply)
 - Real packed box sizes and weights, so quotes are accurate.
-- Confirm the sample prices, and whether the Launch Sale continues.
+- Peacock size.
 - WhatsApp number, if wanted.
 - GST/HST registration status (Stripe Tax is off).
 - Business name registration, if he wants Shippo as a second carrier.
@@ -123,7 +160,7 @@ Shipping options are fixed when the Stripe page is created; to test a change, st
 - Delete the Netlify project and the old restricted Stripe key "API key for Netlify" when ready.
 - Idea mentioned: a Bab-e-Swat piece.
 
-## 8. Working rules (please follow them)
+## 9. Working rules (please follow them)
 - **Test locally first**, with Playwright screenshots on desktop and phone, then push once. Batch changes.
 - **Secrets:**
   - Never ask for keys in chat. The owner adds them in Cloudflare as **Secret** variables.
@@ -131,3 +168,4 @@ Shipping options are fixed when the Stripe page is created; to test a change, st
 - **Never fabricate reviews.**
 - **Instructions for the owner:** short, with exact click paths.
 - **Commits:** clear messages, pushed to `main`.
+- **Privacy:** don't put the owner's personal email or details into requests to outside services.

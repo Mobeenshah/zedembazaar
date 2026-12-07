@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{background:transparent}
+.o{width:1080px;height:1920px;position:relative;margin-bottom:10px}
+.cap{position:absolute;left:70px;right:70px;color:#fff;font:700 82px/1.08 "Zilla Slab",serif;text-shadow:0 4px 18px rgba(0,0,0,.65),0 2px 4px rgba(0,0,0,.6)}
+.cap.c{text-align:center}
+.small{font:600 44px/1.3 Inter;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+.pill{position:absolute;left:50%;transform:translateX(-50%);bottom:250px;background:#fffaf0;color:#1c1d33;border-radius:999px;padding:26px 44px;font:700 52px/1 Inter;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.4);display:flex;gap:26px;align-items:center}
+.pill b{color:#dc3a1f;font:700 58px/1 "Zilla Slab",serif}
+.logo{position:absolute;left:50%;transform:translateX(-50%);background:#fffaf0;border-radius:28px;padding:22px 34px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.logo img{height:100px;display:block}
+.ribbon{position:absolute;left:0;right:0;background:#dc3a1f;color:#fff;text-align:center;font:700 92px/1 "Zilla Slab",serif;letter-spacing:.06em;padding:30px 0 34px;border-top:8px solid #f2a900;border-bottom:8px solid #f2a900;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.ribbon.sm{font-size:56px;padding:18px 0 20px;border-width:6px}
+.bunting{position:absolute;left:0;right:0;top:0;height:46px;display:flex}
+.bunting i{flex:1;clip-path:polygon(0 0,100% 0,50% 100%)}
+.bunting i:nth-child(4n+1){background:#dc3a1f}.bunting i:nth-child(4n+2){background:#f2a900}.bunting i:nth-child(4n+3){background:#1f4fa3}.bunting i:nth-child(4n){background:#1f8a4c}
+.cta{position:absolute;left:50%;transform:translateX(-50%);background:#f2a900;color:#1c1d33;border-radius:26px;padding:34px 60px;font:800 54px/1 Inter;white-space:nowrap;box-shadow:0 10px 0 #a87500}
+</style></head><body>
+<div class="o" id="capA"><div class="cap" style="top:200px">Every kid from back home remembers…</div></div>
+<div class="o" id="capB1"><div class="cap" style="top:180px">the painted trucks,</div></div>
+<div class="o" id="capB2"><div class="cap" style="top:290px">the masjid down the road,</div></div>
+<div class="o" id="capB3"><div class="cap" style="top:400px">and the mountains.</div></div>
+<div class="o" id="capC"><div class="cap c" style="top:760px;font-size:96px">Now you can bring<br>a piece of home<br>with you.</div></div>
+<div class="o" id="top"><div class="bunting">B</div><div class="logo" style="top:100px"><img src="/home/user/zedembazaar/site/img/logo-word.png"></div><div class="ribbon sm" style="top:290px">LAUNCH SALE</div></div>
+<div class="o" id="p_truck"><div class="pill">Pakistani Truck <b>$19.99</b></div></div>
+<div class="o" id="p_rickshaw"><div class="pill">Rickshaw <b>$19.99</b></div></div>
+<div class="o" id="p_tonga"><div class="pill">Tonga <b>$29.99</b></div></div>
+<div class="o" id="p_badshahi"><div class="pill">Badshahi Mosque <b>$19.99</b></div></div>
+<div class="o" id="p_sultan"><div class="pill">Sultan Ahmed Mosque <b>$19.99</b></div></div>
+<div class="o" id="p_nanga"><div class="pill">Nanga Parbat <b>$29.99</b></div></div>
+<div class="o" id="p_minar"><div class="pill">Minar-e-Pakistan <b>$29.99</b></div></div>
+<div class="o" id="p_plaque"><div class="pill">Your name, truck-art style <b>$24.99</b></div></div>
+<div class="o" id="end"><div class="bunting">B</div>
+ <div class="logo" style="top:230px"><img src="/home/user/zedembazaar/site/img/logo-word.png" style="height:150px"></div>
+ <div class="cap c" style="top:560px;font-size:92px">A piece of home,<br>on your shelf.</div>
+ <div class="ribbon" style="top:860px">LAUNCH SALE</div>
+ <div class="cap c small" style="top:1100px">Truck art &amp; masjids from <span style="color:#f2a900;font-weight:800">$19.99</span><br>Ships across Canada &amp; the US</div>
+ <div class="cta" style="top:1380px">Shop now · link in bio</div>
+ <div class="cap c small" style="top:1600px;font-size:38px;opacity:.9">shop.zedembazaar.workers.dev</div>
+</div>
+<script>document.querySelectorAll('.bunting').forEach(b=>b.innerHTML='<i></i>'.repeat(28))</script>
+</body></html>
